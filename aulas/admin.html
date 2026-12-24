@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrador — Automação Empresarial</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0b0d12;--card:#151821;--line:#262a35;--tx:#eef1f6;--mut:#98a1b1;--or:#ff9933;--red:#e5484d;--ok:#2ec27e;--yl:#f5c542}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+button{font:inherit;cursor:pointer}.hid{display:none!important}
+.w{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:700;background:#262a35;color:#fff}
+.bo{background:var(--or);color:#1a1000}.br{background:var(--red)}.bk{background:var(--ok);color:#03140a}
+input,select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #333847;background:#1b1f29;color:#fff;font:inherit}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+#entrar{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+#entrar .card{width:100%;max-width:400px}#entrar img{height:30px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.top img{height:28px}.top h1{font-size:20px;margin:0;flex:1}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:28px}.kpi span{color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.tb{overflow-x:auto}
+.st{font-size:12px;font-weight:800;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.s-ativo{background:#12301f;color:var(--ok)}.s-vence{background:#3a3112;color:var(--yl)}.s-vencido{background:#3a1717;color:#ff8a8a}.s-bloqueado{background:#2a2d36;color:#c3c8d2}
+.acs{display:flex;gap:6px;flex-wrap:wrap}.acs button{padding:6px 10px;font-size:13px;border-radius:6px}
+.aviso{background:#2b2210;border:1px solid #5c4a1a;color:#f3d48a;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.msg{white-space:pre-wrap;background:#1b1f29;border-radius:8px;padding:12px;font-size:14px;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1}
+small{color:var(--mut)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px;max-width:560px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<section id="entrar"><form class="card" id="fE">
+  <img src="logo.png" alt="WC"><h2 style="margin:14px 0 4px">Administrador</h2><small>Vendas e acessos do curso</small>
+  <label for="aS">Senha do administrador</label><input type="password" id="aS" autocomplete="current-password" required>
+  <button class="btn bo" style="width:100%;margin-top:16px">Entrar</button><div id="eE" style="color:#ff8a8a;margin-top:10px;font-size:14px"></div>
+</form></section>
+
+<div id="app" class="hid"><div class="w">
+  <div class="top"><img src="logo.png" alt="WC"><h1>Vendas e alunos</h1>
+    <button class="btn" id="bCfg">⚙ GitHub</button><button class="btn" id="bExp">⬇ Exportar alunos (CSV)</button><button class="btn" id="bBk">💾 Backup</button>
+    <label class="btn" style="margin:0;color:#fff">📂 Importar backup<input type="file" id="fBk" accept=".json" hidden></label>
+    <button class="btn bo" id="bSalvar">☁ Salvar e publicar</button></div>
+  <div class="aviso hid" id="pend">Há mudanças não publicadas. Clique em <b>Salvar e publicar</b> para valerem na plataforma (leva até 10 minutos para aparecer).</div>
+  <div class="kpi"><div><b id="k1">0</b><span>alunos no total</span></div><div><b id="k2">0</b><span>com acesso ativo</span></div><div><b id="k3">0</b><span>vencem em 30 dias</span></div><div><b id="k4">0</b><span>vencidos ou bloqueados</span></div></div>
+  <div class="grid2">
+    <form class="card" id="fNovo"><h3 style="margin:0 0 4px">Liberar acesso</h3><small>Para uma venda nova ou cortesia. O acesso vale 1 ano.</small>
+      <div class="row"><div><label>Nome</label><input id="nN" required></div><div><label>E-mail</label><input id="nE" type="email" required></div></div>
+      <div class="row"><div><label>WhatsApp (com DDD)</label><input id="nT" inputmode="tel" placeholder="14 99999-9999"></div><div><label>Data da compra</label><input id="nD" type="date" required></div></div>
+      <button class="btn bo" style="margin-top:14px">Liberar acesso</button></form>
+    <div class="card"><h3 style="margin:0 0 4px">Importar vendas da Kiwify</h3>
+      <small>Na Kiwify, abra <b>Vendas</b>, filtre o produto do curso e clique em <b>Exportar</b>. Envie o arquivo aqui: as compras aprovadas ganham acesso de 1 ano e as reembolsadas são bloqueadas.</small>
+      <label>Arquivo da Kiwify (CSV)</label><input type="file" id="fCsv" accept=".csv,text/csv">
+      <div id="rCsv" style="margin-top:10px;font-size:14px"></div></div>
+  </div>
+  <div class="card"><div class="row" style="margin-bottom:6px"><h3 style="margin:0">Alunos</h3><input id="busca" placeholder="Buscar por nome ou e-mail" style="max-width:320px"><select id="filtro" style="max-width:200px"><option value="">Todos</option><option>ativo</option><option value="vence">vence em 30 dias</option><option>vencido</option><option>bloqueado</option></select></div>
+    <div class="tb"><table><thead><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Compra</th><th>Acesso até</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div></div>
+
+<dialog id="dEnv"><h3 style="margin-top:0">Acesso pronto para enviar</h3><div id="envTxt" class="msg"></div>
+  <div class="acs" style="margin-top:12px"><a class="btn bk" id="envWa" target="_blank" rel="noopener" style="text-decoration:none">Enviar no WhatsApp</a><a class="btn" id="envMail" style="text-decoration:none">Enviar por e-mail</a><button class="btn" id="envCopy">Copiar</button><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></div>
+  <p><small>A senha não fica guardada em lugar nenhum. Se o aluno perder, use “Nova senha”.</small></p></dialog>
+<dialog id="dCfg"><h3 style="margin-top:0">Ligação com o GitHub</h3>
+  <small>Para publicar os acessos, crie no GitHub um <b>token</b> (Settings → Developer settings → Fine-grained tokens) com permissão <b>Contents: Read and write</b> só no repositório <b>Curso-de-IA</b>, e cole aqui. Ele fica guardado apenas neste navegador.</small>
+  <label>Token do GitHub</label><input type="password" id="tok" autocomplete="off">
+  <div class="acs" style="margin-top:12px"><button class="btn bo" id="tokOk">Guardar</button><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></div>
+  <hr style="border-color:#262a35;margin:18px 0"><h4 style="margin:0">Trocar a senha do administrador</h4>
+  <label>Nova senha (mínimo 10 caracteres)</label><input type="password" id="novaAdm" autocomplete="new-password"><button class="btn" id="bAdm" style="margin-top:10px">Trocar senha</button></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const REPO='WC-Desenvolvimento/Curso-de-IA',PASTA='aulas',LINK='https://wc-desenvolvimento.github.io/Curso-de-IA/aulas/';
+const ENC=new TextEncoder(),DEC=new TextDecoder();
+const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode(...u.subarray(i,i+0x8000));return btoa(s)};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+let RAW=null,KEY=null,AC=null,AL=[],SUJO=false;
+const hoje=()=>new Date().toISOString().slice(0,10);
+const maisUmAno=d=>{const x=new Date(d+'T12:00:00');x.setFullYear(x.getFullYear()+1);return x.toISOString().slice(0,10)};
+const br=d=>d?d.split('-').reverse().join('/'):'';
+async function uid(e){return hex(await crypto.subtle.digest('SHA-256',ENC.encode('wc-curso:'+e.trim().toLowerCase())))}
+async function kdf(senha,salt,uses){const b=await crypto.subtle.importKey('raw',ENC.encode(senha),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:AC.iter,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,uses)}
+async function aesEnc(key,data){const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);const o=new Uint8Array(12+c.byteLength);o.set(iv);o.set(new Uint8Array(c),12);return o}
+async function aesDec(key,u){u=new Uint8Array(u);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))}
+async function wrap(email,senha){const salt=crypto.getRandomValues(new Uint8Array(16));const k=await kdf(senha,salt,['encrypt']);return {s:b64(salt),w:b64(await aesEnc(k,RAW))}}
+function senhaNova(){const a='abcdefghjkmnpqrstuvwxyz23456789';const r=crypto.getRandomValues(new Uint8Array(12));let s='';r.forEach((v,i)=>{s+=a[v%a.length];if(i%4===3&&i<11)s+='-'});return s}
+function status(a){if(a.status==='bloqueado')return 'bloqueado';if(a.expira<hoje())return 'vencido';const d=(new Date(a.expira)-new Date(hoje()))/864e5;return d<=30?'vence':'ativo'}
+const sujo=()=>{SUJO=true;$('#pend').classList.remove('hid')};
+async function sincronizar(){ // acessos.json reflete a lista de alunos
+  for(const a of AL){const id=await uid(a.email);const st=status(a);
+    if(st==='bloqueado'||st==='vencido'){delete AC.users[id]} else if(AC.users[id]) AC.users[id].x=a.expira}
+}
+function render(){
+  const q=$('#busca').value.toLowerCase(),f=$('#filtro').value;
+  const st=AL.map(status);$('#k1').textContent=AL.length;$('#k2').textContent=st.filter(s=>s==='ativo'||s==='vence').length;$('#k3').textContent=st.filter(s=>s==='vence').length;$('#k4').textContent=st.filter(s=>s==='vencido'||s==='bloqueado').length;
+  const lab={ativo:'Ativo',vence:'Vence logo',vencido:'Vencido',bloqueado:'Bloqueado'};
+  $('#tb').innerHTML=AL.map((a,i)=>({a,i,s:status(a)})).filter(o=>(!q||(o.a.nome+o.a.email).toLowerCase().includes(q))&&(!f||o.s===f)).sort((x,y)=>y.a.compra.localeCompare(x.a.compra)).map(({a,i,s})=>`<tr><td>${esc(a.nome)}</td><td>${esc(a.email)}</td><td>${esc(a.telefone||'')}</td><td>${br(a.compra)}</td><td>${br(a.expira)}</td><td><span class="st s-${s}">${lab[s]}</span></td><td><div class="acs">
+   ${s==='bloqueado'||s==='vencido'?`<button class="bk" data-ac="lib" data-i="${i}">Liberar +1 ano</button>`:`<button data-ac="senha" data-i="${i}">Nova senha</button><button data-ac="ren" data-i="${i}">Renovar +1 ano</button><button class="br" data-ac="blq" data-i="${i}">Bloquear</button>`}</div></td></tr>`).join('')||'<tr><td colspan="7"><small>Nenhum aluno ainda.</small></td></tr>';
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function enviar(a,senha){
+  const t=`Olá, ${a.nome.split(' ')[0]}! Seu acesso ao curso Automação Empresarial está liberado.\n\nEntre em: ${LINK}\nE-mail: ${a.email}\nSenha: ${senha}\n\nAcesso válido até ${br(a.expira)}. Bons estudos!`;
+  $('#envTxt').textContent=t; const tel=(a.telefone||'').replace(/\D/g,'');
+  $('#envWa').href='https://wa.me/'+(tel?(tel.length<=11?'55'+tel:tel):'')+'?text='+encodeURIComponent(t);
+  $('#envMail').href='mailto:'+encodeURIComponent(a.email)+'?subject='+encodeURIComponent('Seu acesso ao curso Automação Empresarial')+'&body='+encodeURIComponent(t);
+  $('#envCopy').onclick=()=>navigator.clipboard.writeText(t).then(()=>$('#envCopy').textContent='Copiado ✓');$('#envCopy').textContent='Copiar';
+  $('#dEnv').showModal();
+}
+async function liberar(a,mostrar=true){const senha=senhaNova();const e=await wrap(a.email,senha);e.x=a.expira;AC.users[await uid(a.email)]=e;a.status='ativo';sujo();if(mostrar)enviar(a,senha);return senha}
+$('#tb').onclick=async e=>{const b=e.target.closest('[data-ac]');if(!b)return;const a=AL[+b.dataset.i];
+  if(b.dataset.ac==='blq'){if(!confirm(`Bloquear o acesso de ${a.nome}?`))return;a.status='bloqueado';await sincronizar();sujo()}
+  if(b.dataset.ac==='ren'){a.expira=maisUmAno(a.expira>hoje()?a.expira:hoje());await sincronizar();sujo()}
+  if(b.dataset.ac==='lib'){a.expira=maisUmAno(hoje());await liberar(a)}
+  if(b.dataset.ac==='senha'){await liberar(a)}
+  render()};
+$('#fNovo').onsubmit=async e=>{e.preventDefault();const email=$('#nE').value.trim().toLowerCase();
+  if(AL.some(a=>a.email===email)){alert('Esse e-mail já está cadastrado. Use “Nova senha” ou “Renovar” na lista.');return}
+  const a={nome:$('#nN').value.trim(),email,telefone:$('#nT').value.trim(),compra:$('#nD').value,expira:maisUmAno($('#nD').value),origem:'manual',status:'ativo'};
+  AL.push(a);await liberar(a);e.target.reset();$('#nD').value=hoje();render()};
+// CSV da Kiwify
+function csvParse(t){const sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';const rows=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==sep){r.push(c);c=''}else if(ch=='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!='\r')c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function col(h,...ks){return h.findIndex(x=>ks.some(k=>norm(x).includes(k)))}
+function data(s){s=(s||'').trim();let m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;m=s.match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?`${m[3]}-${m[2]}-${m[1]}`:hoje()}
+$('#fCsv').onchange=async e=>{const rows=csvParse(await e.target.files[0].text());const h=rows[0];
+  const iN=col(h,'nome do cliente','cliente','nome','name'),iE=col(h,'email','e-mail'),iT=col(h,'telefone','celular','whatsapp','phone'),iS=col(h,'status'),iD=col(h,'data de criacao','data da venda','data','created','date');
+  if(iE<0){$('#rCsv').innerHTML='<span style="color:#ff8a8a">Não encontrei a coluna de e-mail no arquivo. Confira se é a exportação de vendas da Kiwify.</span>';return}
+  let novos=[],bloq=0,ign=0;
+  for(const r of rows.slice(1)){const email=(r[iE]||'').trim().toLowerCase();if(!email.includes('@')){ign++;continue}
+    const s=norm(iS>=0?r[iS]:'pago');const a0=AL.find(a=>a.email===email);
+    if(/reembols|estorn|chargeback|refund|cancel/.test(s)){if(a0&&a0.status!=='bloqueado'){a0.status='bloqueado';bloq++}continue}
+    if(!/pag|aprov|paid|approv|complet/.test(s)){ign++;continue}
+    if(a0){ign++;continue}
+    const d=data(iD>=0?r[iD]:'');const a={nome:(iN>=0?r[iN]:email).trim(),email,telefone:iT>=0?(r[iT]||'').trim():'',compra:d,expira:maisUmAno(d),origem:'kiwify',status:'ativo'};
+    AL.push(a);a._senha=await liberar(a,false);novos.push(a)}
+  await sincronizar();if(bloq)sujo();render();
+  $('#rCsv').innerHTML=`<b>${novos.length}</b> acesso(s) novo(s), <b>${bloq}</b> bloqueado(s) por reembolso, ${ign} linha(s) já cadastradas ou sem pagamento.`+(novos.length?'<br><small>Envie o acesso de cada novo aluno:</small><div class="acs" style="margin-top:8px">'+novos.map((a,i)=>`<button class="btn" data-n="${i}">${esc(a.nome)}</button>`).join('')+'</div>':'');
+  $('#rCsv').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const a=novos[+b.dataset.n];enviar(a,a._senha);b.textContent+=' ✓'});
+  e.target.value=''};
+// GitHub
+const tok=()=>{try{return localStorage.getItem('wc_gh')||''}catch(e){return ''}};
+async function gh(path,bytes,msg){const url=`https://api.github.com/repos/${REPO}/contents/${PASTA}/${path}`;const H={Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'};
+  const g=await fetch(url+'?ref=main',{headers:H});const sha=g.ok?(await g.json()).sha:undefined;
+  const r=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content:b64(bytes),sha,branch:'main'})});if(!r.ok)throw new Error((await r.json()).message||r.status)}
+$('#bSalvar').onclick=async()=>{if(!tok()){$('#dCfg').showModal();return}const b=$('#bSalvar');b.disabled=true;b.textContent='Publicando…';
+  try{await sincronizar();const limpo=AL.map(({_senha,...a})=>a);
+    await gh('acessos.json',ENC.encode(JSON.stringify(AC)),'Acessos atualizados pelo administrador');
+    await gh('alunos.bin',await aesEnc(KEY,ENC.encode(JSON.stringify(limpo))),'Lista de alunos atualizada');
+    SUJO=false;$('#pend').classList.add('hid');b.textContent='Publicado ✓';setTimeout(()=>b.textContent='☁ Salvar e publicar',2500)}
+  catch(e){alert('Não foi possível publicar: '+e.message+'\nConfira o token do GitHub.');b.textContent='☁ Salvar e publicar'}b.disabled=false};
+$('#bCfg').onclick=()=>{$('#tok').value=tok();$('#dCfg').showModal()};
+$('#tokOk').onclick=()=>{try{localStorage.setItem('wc_gh',$('#tok').value.trim())}catch(e){}$('#dCfg').close()};
+$('#bAdm').onclick=async()=>{const s=$('#novaAdm').value;if(s.length<10){alert('Use pelo menos 10 caracteres.');return}AC.users[await uid('admin')]=await wrap('admin',s);$('#novaAdm').value='';sujo();alert('Senha trocada. Clique em “Salvar e publicar” para valer.')};
+// exportar / backup
+const baixar=(nome,txt,tipo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;a.click()};
+$('#bExp').onclick=()=>{const lab={ativo:'Ativo',vence:'Vence logo',vencido:'Vencido',bloqueado:'Bloqueado'};const L=[['Nome','E-mail','WhatsApp','Compra','Acesso até','Situação','Origem'],...AL.map(a=>[a.nome,a.email,a.telefone,br(a.compra),br(a.expira),lab[status(a)],a.origem])];baixar('alunos-automacao-empresarial.csv','\ufeff'+L.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv')};
+$('#bBk').onclick=()=>baixar('backup-alunos-automacao-empresarial.json',JSON.stringify({sistema:'wc-curso-admin',data:new Date().toISOString(),alunos:AL.map(({_senha,...a})=>a)},null,2),'application/json');
+$('#fBk').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.alunos))throw 0;let n=0;for(const a of j.alunos){if(!AL.some(x=>x.email===a.email)){AL.push(a);n++}}await sincronizar();sujo();render();alert(n+' aluno(s) importado(s). Quem não tem senha ainda precisa de “Nova senha”.')}catch(x){alert('Arquivo de backup inválido.')}e.target.value=''};
+$('#busca').oninput=render;$('#filtro').onchange=render;
+window.addEventListener('beforeunload',e=>{if(SUJO){e.preventDefault();e.returnValue=''}});
+$('#fE').onsubmit=async e=>{e.preventDefault();$('#eE').textContent='';
+  try{AC=await fetch('acessos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());const u=AC.users[await uid('admin')];
+    const k=await kdf($('#aS').value,ub(u.s),['decrypt']);const w=ub(u.w);RAW=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:w.slice(0,12)},k,w.slice(12)));
+    KEY=await crypto.subtle.importKey('raw',RAW,'AES-GCM',false,['encrypt','decrypt']);
+    AL=JSON.parse(DEC.decode(await aesDec(KEY,await fetch('alunos.bin?t='+Date.now(),{cache:'no-store'}).then(r=>r.arrayBuffer()))));
+    $('#entrar').classList.add('hid');$('#app').classList.remove('hid');$('#nD').value=hoje();
+    const antes=JSON.stringify(AC);await sincronizar();if(JSON.stringify(AC)!==antes)sujo();render()}
+  catch(x){$('#eE').textContent='Senha incorreta.'}};
+})();
+</script>
+</body>
+</html>

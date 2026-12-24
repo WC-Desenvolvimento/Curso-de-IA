@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automação Empresarial — Área do aluno</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#141414;--bg2:#181818;--card:#202020;--tx:#fff;--mut:#a3a3a3;--or:#e50914;--ac:#2f7bf6;--ok:#46d369}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.hid{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:8px;padding:12px 22px;font-weight:700;font-size:16px}
+.bw{background:#fff;color:#000}.bw:hover{background:rgba(255,255,255,.75)}.bg{background:rgba(109,109,110,.7);color:#fff}.bg:hover{background:rgba(109,109,110,.4)}.bo{background:var(--or);color:#fff}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden;background:#000}
+#login .mosaico{position:absolute;inset:-10%;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;transform:rotate(-8deg) scale(1.15);opacity:.55}
+#login .mosaico img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+#login:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,.9) 75%)}
+#login .lg{position:relative;z-index:2}
+.lg{width:100%;max-width:420px;background:rgba(0,0,0,.78);border-radius:12px;padding:40px 34px}
+.lg img{height:34px;margin-bottom:22px}
+.lg h1{margin:0 0 6px;font-size:28px}.lg p{color:var(--mut);margin:0 0 22px}
+.lg label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
+.lg input[type=email],.lg input[type=password],.lg input[type=text]{width:100%;padding:15px 14px;border-radius:6px;border:1px solid #3a3f4b;background:#1d2029;color:#fff;font-size:16px}
+.lg input:focus{outline:2px solid #fff;border-color:transparent}
+.lg .btn{width:100%;justify-content:center;margin-top:22px;padding:15px}
+.lg .ck{display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
+.err{color:#ff6b6b;font-size:14px;min-height:20px;margin-top:10px}
+.lg small{display:block;color:var(--mut);margin-top:18px;line-height:1.5}
+/* topo */
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:14px 4vw;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0));transition:background .3s}
+header.top.solid{background:#141414}
+header.top img{height:26px}
+header.top nav{display:flex;gap:18px;font-size:15px;color:#d6dbe4}
+header.top nav button{background:none;border:0;color:inherit;padding:0}
+header.top .sp{flex:1}
+.prog{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.prog i{display:block;width:90px;height:5px;border-radius:4px;background:#2a2e38;overflow:hidden}.prog i b{display:block;height:100%;background:var(--or)}
+.menu{position:relative}.menu>button{background:#1d2029;border:0;color:#fff;border-radius:6px;padding:8px 12px}
+.menu .dd{position:absolute;right:0;top:110%;background:#14161d;border:1px solid #2a2e38;border-radius:8px;min-width:220px;padding:6px;display:none}
+.menu.on .dd{display:block}.menu .dd button,.menu .dd label{display:block;width:100%;text-align:left;background:none;border:0;color:#e6e9ef;padding:10px 12px;border-radius:6px;font-size:14px;cursor:pointer}
+.menu .dd button:hover,.menu .dd label:hover{background:#22252f}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;padding:0 4vw 8vh;overflow:hidden}
+.hero .im{position:absolute;inset:0;background:url(hero.jpg) center/cover no-repeat;animation:kb 30s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.08) translateX(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(77deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#141414 0%,rgba(20,20,20,0) 30%)}
+.hero .c{position:relative;z-index:2;max-width:560px}
+.tagx{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;letter-spacing:4px;font-size:14px;text-transform:uppercase}.tagx img{height:22px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;margin:12px 0 14px;font-weight:900;letter-spacing:-1px;text-shadow:2px 2px 6px rgba(0,0,0,.5)}
+.hero .info{display:flex;gap:10px;align-items:center;color:#ddd;font-size:15px;margin-bottom:12px}.hero .info .m{color:var(--ok);font-weight:800}.hero .info .cl{border:1px solid #888;padding:0 6px;font-size:13px}
+.hero p{color:#cfd5df;font-size:18px;line-height:1.5;margin:0 0 24px}
+.hero .bts{display:flex;gap:12px;flex-wrap:wrap}
+/* fileiras */
+.rows{position:relative;z-index:3;margin-top:-4vh;padding-bottom:60px}
+.row{margin:0 0 34px}
+.row h2{font-size:20px;margin:0 4vw 12px;display:flex;align-items:baseline;gap:10px}
+.row h2 span{font-size:13px;color:var(--mut);font-weight:500}
+.track{display:flex;gap:10px;overflow-x:auto;padding:12px 4vw 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.cd{flex:0 0 clamp(230px,23vw,330px);scroll-snap-align:start;border-radius:8px;overflow:hidden;background:var(--card);border:0;padding:0;color:#fff;text-align:left;transition:transform .25s,box-shadow .25s;position:relative}
+.cd:hover,.cd:focus-visible{transform:scale(1.12);z-index:5;outline:none;overflow:visible}
+.cd img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.cd .bar{height:4px;background:#4d4d4d}.cd .bar b{display:block;height:100%;background:var(--or)}
+.top10 .cd{flex:0 0 clamp(260px,26vw,380px);background:none;display:flex;align-items:center;overflow:visible}
+.top10 .cd .num{font-size:clamp(130px,13vw,190px);font-weight:900;line-height:.8;color:#141414;-webkit-text-stroke:4px #595959;letter-spacing:-12px;margin-right:-14px;z-index:0}
+.top10 .cd img{width:58%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;position:relative;z-index:1}
+.pop{position:absolute;left:0;right:0;top:100%;background:#181818;padding:12px 14px 14px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.2s;box-shadow:0 14px 30px rgba(0,0,0,.7);border-radius:0 0 8px 8px}
+.cd:hover .pop,.cd:focus-visible .pop{opacity:1;pointer-events:auto;transform:none}
+.pop .cb{display:flex;gap:8px;margin-bottom:10px}.pop .cb i{width:34px;height:34px;border-radius:50%;border:2px solid #888;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}.pop .cb i.p{background:#fff;color:#000;border-color:#fff}.pop .cb i.r{margin-left:auto}
+.pop .mt{font-size:13px;color:#bcbcbc;display:flex;gap:8px;flex-wrap:wrap}.pop .mt .m{color:var(--ok);font-weight:700}.pop .tl{font-weight:700;font-size:14px;margin-bottom:6px}
+.track{overflow-y:visible}.row{position:relative}.track{padding-bottom:120px;margin-bottom:-100px}
+.cd .ok{position:absolute;top:8px;left:8px;background:var(--ok);color:#04140b;font-size:12px;font-weight:800;border-radius:20px;padding:3px 9px}
+.cd .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;background:rgba(0,0,0,.25)}
+.cd:hover .pl{opacity:1}.cd .pl i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);color:#000;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px}
+/* modal do modulo */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;overflow-y:auto;padding:4vh 12px}
+.md{max-width:880px;margin:0 auto;background:var(--bg2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.md .hd{position:relative}.md .hd img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover}
+.md .hd:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2) 2%,rgba(18,20,27,0) 55%)}
+.md .x{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#0d0f14;color:#fff;font-size:20px}
+.md .hd .bts{position:absolute;left:34px;bottom:24px;z-index:3;display:flex;gap:10px;align-items:center}
+.md .hd .ttl{position:absolute;left:34px;bottom:84px;z-index:3;font-size:clamp(26px,4vw,40px);font-weight:900;max-width:70%;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.md .bd{padding:6px 34px 34px}
+.md h3{font-size:28px;margin:0 0 6px}.md .meta{color:var(--mut);font-size:14px;margin-bottom:16px}
+.md .obj{font-size:16px;line-height:1.55;color:#d9dee7}
+.eps{margin:22px 0 10px;border-top:1px solid #262a34}
+.ep{display:grid;grid-template-columns:36px 150px 1fr;gap:16px;align-items:center;padding:16px 10px;border-bottom:1px solid #262a34;cursor:pointer;border-radius:6px;background:none;border-left:0;border-right:0;border-top:0;color:#fff;width:100%;text-align:left}
+.ep:hover{background:#1b1e27}.ep .n{font-size:22px;color:var(--mut);text-align:center}
+.ep img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.ep b{display:block}.ep small{color:var(--mut)}.ep .ck{color:var(--ok);font-weight:700;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 14px}
+.tabs button{background:#1d2029;border:0;color:#cfd5df;border-radius:20px;padding:9px 16px;font-size:14px}
+.tabs button.on{background:#fff;color:#000;font-weight:700}
+.pane{font-size:16px;line-height:1.6;color:#d9dee7}
+.pane h4{margin:16px 0 4px;color:#fff;font-size:17px}
+.pane p{margin:0 0 8px}
+.exd{background:#fff;color:#1a2030;border-radius:10px;overflow:hidden;max-width:620px}
+.exd .t{background:#eef1f7;padding:10px 16px;font-size:12px;font-weight:800;color:#5b6880;letter-spacing:1px}
+.exd h5{margin:12px 16px 10px;font-size:18px}
+.exd li{list-style:none;margin:0 12px 8px;background:#f5f7fb;border-radius:8px;padding:10px 12px;font-size:15px}
+.exd ul{padding:0 0 8px;margin:0}
+.gn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.gn div{background:#1d2029;border-radius:10px;padding:14px;text-align:center}.gn strong{display:block;font-size:22px;color:#fff}.gn span{font-size:13px;color:var(--mut)}
+.q{background:#181b24;border-radius:10px;padding:14px 16px;margin:10px 0}
+.q .op{display:block;width:100%;text-align:left;margin:8px 0 0;background:#232733;border:1px solid transparent;color:#e8ebf1;border-radius:8px;padding:10px 12px}
+.q .op.cert{border-color:var(--ok);background:#12301f}.q .op.err2{border-color:#e5534b;background:#3a1717}
+.nota{font-size:13px;color:var(--mut)}
+/* player */
+#player{position:fixed;inset:0;background:#000;z-index:60;display:flex;align-items:center;justify-content:center}
+#player video{width:100%;height:100%;max-height:100vh;background:#000}
+#player .x{position:absolute;top:16px;left:16px;z-index:3;background:rgba(0,0,0,.6);border:0;color:#fff;border-radius:30px;padding:10px 16px;font-size:15px}
+#player .tt{position:absolute;top:22px;left:50%;transform:translateX(-50%);color:#fff;font-weight:700;text-shadow:0 2px 8px #000;pointer-events:none;font-size:15px;max-width:60vw;text-align:center}
+#player .nx{position:absolute;right:24px;bottom:90px;z-index:3}
+.load{color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:14px}
+.sp1{width:44px;height:44px;border:4px solid #333;border-top-color:var(--or);border-radius:50%;animation:g 0.9s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+@media(max-width:700px){header.top nav{display:none}.prog i{width:50px}.hero{min-height:70vh}.hero .im{background-size:cover;opacity:.55}.ep{grid-template-columns:28px 100px 1fr;gap:10px}.ep img{width:100px}.md .bd{padding:6px 18px 24px}.md .hd .bts{left:18px}.gn{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cd,.cd:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+
+<section id="login"><div class="mosaico" aria-hidden="true"><img src="capas/m01.jpg" alt=""><img src="capas/m02.jpg" alt=""><img src="capas/m03.jpg" alt=""><img src="capas/m04.jpg" alt=""><img src="capas/m05.jpg" alt=""><img src="capas/m06.jpg" alt=""><img src="capas/m07.jpg" alt=""><img src="capas/m08.jpg" alt=""><img src="capas/m09.jpg" alt=""><img src="capas/m10.jpg" alt=""><img src="capas/m11.jpg" alt=""><img src="capas/m12.jpg" alt=""><img src="capas/m13.jpg" alt=""><img src="capas/m14.jpg" alt=""><img src="capas/m15.jpg" alt=""><img src="capas/m16.jpg" alt=""><img src="capas/m17.jpg" alt=""><img src="capas/m18.jpg" alt=""><img src="capas/m19.jpg" alt=""><img src="capas/m20.jpg" alt=""><img src="capas/m01.jpg" alt=""><img src="capas/m02.jpg" alt=""><img src="capas/m03.jpg" alt=""><img src="capas/m04.jpg" alt=""><img src="capas/m05.jpg" alt=""><img src="capas/m06.jpg" alt=""><img src="capas/m07.jpg" alt=""><img src="capas/m08.jpg" alt=""><img src="capas/m09.jpg" alt=""><img src="capas/m10.jpg" alt=""><img src="capas/m11.jpg" alt=""><img src="capas/m12.jpg" alt=""><img src="capas/m13.jpg" alt=""><img src="capas/m14.jpg" alt=""><img src="capas/m15.jpg" alt=""><img src="capas/m16.jpg" alt=""></div>
+  <form class="lg" id="fLogin" autocomplete="on">
+    <img src="logo.png" alt="WC">
+    <h1>Entrar</h1>
+    <p>Área do aluno · Automação Empresarial</p>
+    <label for="em">E-mail</label>
+    <input type="email" id="em" autocomplete="username" required>
+    <label for="se">Senha</label>
+    <input type="password" id="se" autocomplete="current-password" required>
+    <label class="ck"><input type="checkbox" id="lembrar" checked> Manter conectado neste aparelho</label>
+    <button class="btn bo" id="bEntrar" type="submit">Entrar</button>
+    <div class="err" id="erro" role="alert"></div>
+    <small>Recebeu o acesso por e-mail ou WhatsApp depois da compra. Esqueceu a senha? Escreva para sistemas.wc01@gmail.com</small>
+  </form>
+</section>
+
+<div id="app" class="hid">
+  <header class="top" id="topo">
+    <img src="logo.png" alt="WC">
+    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button></nav>
+    <div class="sp"></div>
+    <div class="prog" title="Seu progresso"><i><b id="pBar" style="width:0"></b></i><span id="pTxt">0 de 40</span></div>
+    <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="bMenu">☰</button>
+      <div class="dd">
+        <button id="bApost">📘 Baixar a apostila (PDF)</button>
+        <button id="bExp">💾 Fazer backup do meu progresso</button>
+        <label>📂 Importar backup do progresso<input type="file" id="fImp" accept=".json" hidden></label>
+        <button id="bSair">↩︎ Sair</button>
+      </div>
+    </div>
+  </header>
+  <section class="hero" id="inicio">
+    <div class="im"></div>
+    <div class="c">
+      <div class="tagx"><img src="logo.png" alt="">Curso</div>
+      <h1>Automação<br>Empresarial</h1><div class="info"><span class="m">98% relevante</span><span>2027</span><span class="cl">Livre</span><span>20 módulos · 40 aulas</span></div>
+      <p id="heroTxt">A IA como uma equipe trabalhando para você. Comece pelo Módulo 1 e siga o caminho.</p>
+      <div class="bts"><button class="btn bw" id="bCont">▶ Começar</button><button class="btn bg" id="bInfo">ⓘ Ver módulo</button></div>
+    </div>
+  </section>
+  <div class="rows" id="rows"></div>
+</div>
+
+<div class="ov hid" id="ov"><div class="md" id="md"></div></div>
+<div id="player" class="hid"><button class="x" id="pX">← Voltar</button><div class="tt" id="pT"></div><div class="load" id="pL"><div class="sp1"></div>Carregando a aula…</div><video id="vid" controls playsinline class="hid"></video><button class="btn bw nx hid" id="pN">Próxima aula ▶</button></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const ENC=new TextEncoder(),DEC=new TextDecoder();
+const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const store={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
+let KEY=null,MODS=[],PROG={};
+const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa'];
+async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},KEY,u.slice(12))}
+async function uid(email){return hex(await crypto.subtle.digest('SHA-256',ENC.encode('wc-curso:'+email.trim().toLowerCase())))}
+async function entrar(email,senha,keep){
+  const ac=await fetch('acessos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+  const u=ac.users[await uid(email)]; if(!u) throw new Error('Não encontramos esse e-mail. Confira se digitou igual ao da compra.');
+  const base=await crypto.subtle.importKey('raw',ENC.encode(senha),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(u.s),iterations:ac.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const w=ub(u.w); let raw;
+  try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:w.slice(0,12)},k,w.slice(12))}catch(e){throw new Error('Senha incorreta.')}
+  if(email.trim().toLowerCase()==='admin') throw new Error('Use a página do administrador.');
+  if(u.x && u.x < new Date().toISOString().slice(0,10)) throw new Error('Seu acesso venceu em '+u.x.split('-').reverse().join('/')+'. Fale com sistemas.wc01@gmail.com para renovar.');
+  store.set('wc_k',b64(raw),keep); store.set('wc_u',email.trim().toLowerCase(),keep);
+  await abrir(raw);
+}
+async function abrir(raw){
+  KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  MODS=JSON.parse(DEC.decode(await dec(await fetch('conteudo.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}))));
+  try{PROG=JSON.parse(store.get('wc_prog_'+store.get('wc_u'))||'{}')}catch(e){PROG={}}
+  $('#login').classList.add('hid'); $('#app').classList.remove('hid'); montar();
+}
+const salvarProg=()=>{try{localStorage.setItem('wc_prog_'+store.get('wc_u'),JSON.stringify(PROG))}catch(e){}};
+const aulas=()=>MODS.flatMap(m=>[m.id+'e',m.id+'p']);
+const vkey=a=>'m'+String(parseInt(a)).padStart(2,'0')+a.slice(-1);
+const fmt=s=>Math.floor(s/60)+' min'+(s%60?' '+s%60+'s':'');
+function proxima(){return aulas().find(a=>!PROG[a])}
+function montar(){
+  const feitas=aulas().filter(a=>PROG[a]).length;
+  $('#pBar').style.width=(feitas/40*100)+'%'; $('#pTxt').textContent=feitas+' de 40';
+  const nx=proxima(); const m=nx?MODS.find(x=>x.id==parseInt(nx)):MODS[19];
+  $('#heroTxt').textContent= feitas===0?'A IA como uma equipe trabalhando para você. Comece pelo Módulo 1 e siga o caminho.': nx?`Continue de onde parou: Módulo ${m.id} — ${m.titulo}.`:'Parabéns! Você concluiu as 40 aulas. Reveja qualquer módulo quando quiser.';
+  $('#bCont').textContent= feitas===0?'▶ Começar':nx?'▶ Continuar':'↻ Rever do início';
+  $('#bCont').onclick=()=>tocar(nx||'1e'); $('#bInfo').onclick=()=>modal(m.id);
+  const R=$('#rows'); R.innerHTML='';
+  const cont=MODS.filter(x=>(PROG[x.id+'e']||PROG[x.id+'p'])&&!(PROG[x.id+'e']&&PROG[x.id+'p']));
+  if(cont.length) R.appendChild(fileira('Continue assistindo','',cont,'cont'));
+  const top=fileira('Comece por aqui: os 5 primeiros passos','',MODS.slice(0,5),'top'); top.classList.add('top10'); R.appendChild(top);
+  TRILHAS.forEach((t,i)=>R.appendChild(fileira(`Trilha ${i+1}: ${t}`,'5 módulos',MODS.filter(x=>x.trilha===t),'t'+i)));
+}
+function fileira(titulo,sub,ms,id){
+  const s=document.createElement('section'); s.className='row'; s.id=id;
+  s.innerHTML=`<h2>${titulo} <span>${sub}</span></h2><div class="track"></div>`;
+  const tr=s.querySelector('.track');
+  ms.forEach(m=>{const n=(PROG[m.id+'e']?1:0)+(PROG[m.id+'p']?1:0);
+    const b=document.createElement('button'); b.className='cd'; b.setAttribute('aria-label',`Módulo ${m.id}: ${m.titulo}`);
+    const p2=String(m.id).padStart(2,'0'), mins=Math.round((m.dur['m'+p2+'e']+m.dur['m'+p2+'p'])/60);
+    if(id==='top') b.innerHTML=`<span class="num">${m.id}</span><img src="capas/v${p2}.jpg" alt="" loading="lazy">`;
+    else b.innerHTML=`<img src="capas/m${p2}.jpg" alt="" loading="lazy">${n===2?'<span class="ok">✓ Concluído</span>':''}<div class="bar"><b style="width:${n*50}%"></b></div><div class="pop"><div class="cb"><i class="p">▶</i><i>${n===2?'✓':'＋'}</i><i class="r">⌄</i></div><div class="tl">${m.titulo}</div><div class="mt"><span class="m">${n===2?'Concluído':n?'Em andamento':'Novo'}</span><span>Módulo ${m.id}</span><span>2 aulas · ${mins} min</span></div></div>`;
+    b.onclick=()=>modal(m.id); tr.appendChild(b)});
+  return s;
+}
+function modal(id){
+  const m=MODS.find(x=>x.id==id), p2=String(id).padStart(2,'0'), D=m.dur;
+  const ep=(k,n,t)=>`<button class="ep" data-a="${id}${k}"><div class="n">${n}</div><img src="capas/f${p2}.jpg" alt=""><div><b>${t}</b><small>${fmt(D['m'+p2+k])}</small> ${PROG[id+k]?'<span class="ck">· ✓ assistida</span>':''}</div></button>`;
+  $('#md').innerHTML=`<div class="hd"><img src="capas/f${p2}.jpg" alt=""><button class="x" aria-label="Fechar">✕</button><div class="ttl">${m.titulo}</div><div class="bts"><button class="btn bw" data-a="${PROG[id+'e']&&!PROG[id+'p']?id+'p':id+'e'}">▶ Assistir</button></div></div>
+  <div class="bd"><div class="meta"><span style="color:var(--ok);font-weight:700">${(PROG[id+"e"]&&PROG[id+"p"])?"Concluído":"Novo"}</span> · Módulo ${id} · ${m.trilha} · 2 aulas</div><div class="obj">${m.objetivo}</div>
+  <div class="eps">${ep('e',1,`Aula ${id}.1 · Vídeo explicativo`)}${ep('p',2,`Aula ${id}.2 · Na prática: passo a passo`)}</div>
+  <div class="tabs" role="tablist"><button class="on" data-t="ex">Exemplo pronto</button><button data-t="rs">Resumo</button><button data-t="ec">Exercício</button><button data-t="qz">Quiz</button><button data-t="gn">Ganho</button></div>
+  <div class="pane" id="pane"></div></div>`;
+  const panes={
+    ex:()=>`<div class="exd"><div class="t">${m.exemplo.tipo.toUpperCase()}</div><h5>${m.exemplo.titulo}</h5><ul>${m.exemplo.linhas.map(l=>`<li>${l}</li>`).join('')}</ul></div><p class="nota" style="margin-top:10px">É isso que você terá no fim deste módulo.</p>`,
+    rs:()=>m.texto.map(([t,p])=>`<h4>${t}</h4><p>${p}</p>`).join('')+`<h4>Passo a passo da prática</h4><p>${m.passos.map((c,i)=>(i+1)+'. '+c).join('<br>')}</p>`,
+    ec:()=>`<p>${m.exercicio}</p><p class="nota">Faça com um caso real da sua empresa. Use as linhas da apostila para anotar.</p>`,
+    qz:()=>m.quiz.map(([q,ops,c],i)=>`<div class="q" data-c="${c}"><b>${i+1}. ${q}</b>${ops.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`).join(''),
+    gn:()=>`<p><b>${m.ganho.tarefa}</b></p><div class="gn"><div><strong>${m.ganho.antes} → ${m.ganho.depois} min</strong><span>por vez</span></div><div><strong>${String(m.ganho.horas).replace('.',',')} h</strong><span>por mês (${m.ganho.vezes}x)</span></div><div><strong>R$ ${m.ganho.reais}</strong><span>por mês, hora a R$ 30</span></div></div><p class="nota" style="margin-top:10px">Exemplo de cálculo. Refaça com os números da sua empresa.</p>`};
+  const show=t=>{$('#pane').innerHTML=panes[t]();$('#md').querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+    $('#pane').querySelectorAll('.q').forEach(q=>q.querySelectorAll('.op').forEach(o=>o.onclick=()=>{q.querySelectorAll('.op').forEach(x=>x.classList.remove('cert','err2'));o.classList.add(o.dataset.j==q.dataset.c?'cert':'err2');if(o.dataset.j!=q.dataset.c)q.querySelector(`.op[data-j="${q.dataset.c}"]`).classList.add('cert')}))};
+  show('ex');
+  $('#md').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+  $('#md').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>tocar(b.dataset.a));
+  $('#md .x').onclick=fechar; $('#ov').classList.remove('hid'); document.body.style.overflow='hidden'; $('#md .x').focus();
+}
+function fechar(){$('#ov').classList.add('hid');document.body.style.overflow=''}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')fechar()});
+let URLV=null,ATUAL=null;
+async function tocar(a){
+  ATUAL=a; fechar(); const m=MODS.find(x=>x.id==parseInt(a));
+  $('#pT').textContent=`Aula ${m.id}.${a.endsWith('e')?1:2} · ${m.titulo}`;
+  $('#player').classList.remove('hid'); $('#pL').classList.remove('hid'); $('#vid').classList.add('hid'); $('#pN').classList.add('hid');
+  document.body.style.overflow='hidden';
+  try{const buf=await fetch('v/'+vkey(a)+'.bin').then(r=>r.arrayBuffer()); const mp4=await dec(buf);
+    if(ATUAL!==a) return; if(URLV) URL.revokeObjectURL(URLV); URLV=URL.createObjectURL(new Blob([mp4],{type:'video/mp4'}));
+    const v=$('#vid'); v.src=URLV; $('#pL').classList.add('hid'); v.classList.remove('hid'); v.play().catch(()=>{});
+  }catch(e){$('#pL').innerHTML='Não foi possível carregar a aula. Verifique a internet e tente de novo.'}
+}
+$('#vid').addEventListener('timeupdate',e=>{const v=e.target;if(ATUAL&&v.duration&&v.currentTime/v.duration>0.85&&!PROG[ATUAL]){PROG[ATUAL]=1;salvarProg()}});
+$('#vid').addEventListener('ended',()=>{const n=aulas()[aulas().indexOf(ATUAL)+1];if(n){$('#pN').classList.remove('hid');$('#pN').onclick=()=>tocar(n)}});
+$('#pX').onclick=()=>{const v=$('#vid');v.pause();$('#player').classList.add('hid');document.body.style.overflow='';ATUAL=null;montar()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#player').classList.contains('hid'))$('#pX').click();else fechar()}});
+window.addEventListener('scroll',()=>$('#topo').classList.toggle('solid',scrollY>40));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'}));
+$('#bMenu').onclick=e=>{e.stopPropagation();const on=$('#menu').classList.toggle('on');$('#bMenu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',()=>$('#menu').classList.remove('on'));
+$('#bSair').onclick=()=>{store.del('wc_k');store.del('wc_u');location.reload()};
+$('#bApost').onclick=async()=>{const b=$('#bApost');b.textContent='⏳ Preparando…';try{const pdf=await dec(await fetch('apostila.bin').then(r=>r.arrayBuffer()));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));a.download='Apostila Automacao Empresarial.pdf';a.click()}catch(e){alert('Não foi possível baixar agora.')}b.textContent='📘 Baixar a apostila (PDF)'};
+$('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({curso:'automacao-empresarial',aluno:store.get('wc_u'),data:new Date().toISOString(),progresso:PROG},null,2)],{type:'application/json'}));a.download='progresso-automacao-empresarial.json';a.click()};
+$('#fImp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j.progresso)throw 0;PROG=Object.assign({},PROG,j.progresso);salvarProg();montar();$('#menu').classList.remove('on')}catch(x){alert('Arquivo de backup inválido.')}};
+$('#fLogin').onsubmit=async e=>{e.preventDefault();const b=$('#bEntrar');$('#erro').textContent='';b.disabled=true;b.textContent='Entrando…';
+  try{await entrar($('#em').value,$('#se').value,$('#lembrar').checked)}catch(x){$('#erro').textContent=x.message||'Não foi possível entrar. Tente de novo.'}b.disabled=false;b.textContent='Entrar'};
+const k=store.get('wc_k');
+async function valido(){const em=store.get('wc_u');if(!em)return false;const ac=await fetch('acessos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());const u=ac.users[await uid(em)];return !!u&&!(u.x&&u.x<new Date().toISOString().slice(0,10))}
+if(k){valido().then(ok=>{if(ok)return abrir(ub(k));store.del('wc_k');store.del('wc_u');$('#erro').textContent='Seu acesso venceu ou foi bloqueado. Fale com sistemas.wc01@gmail.com.'}).catch(()=>abrir(ub(k)).catch(()=>store.del('wc_k')))}
+})();
+</script>
+</body>
+</html>

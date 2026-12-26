@@ -142,7 +142,7 @@ header.top .sp{flex:1}
 <div id="app" class="hid">
   <header class="top" id="topo">
     <img src="logo.png" alt="WC">
-    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button></nav>
+    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button><button data-go="t4" class="hid">Faça você mesmo</button></nav>
     <div class="sp"></div>
     <div class="prog" title="Seu progresso"><i><b id="pBar" style="width:0"></b></i><span id="pTxt">0 de 40</span></div>
     <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="bMenu">☰</button>
@@ -158,7 +158,7 @@ header.top .sp{flex:1}
     <div class="im"></div>
     <div class="c">
       <div class="tagx"><img src="logo.png" alt="">Curso</div>
-      <h1>Automação<br>Empresarial</h1><div class="info"><span class="m">98% relevante</span><span>2027</span><span class="cl">Livre</span><span>20 módulos · 40 aulas</span></div>
+      <h1>Automação<br>Empresarial</h1><div class="info"><span class="m">98% relevante</span><span>2027</span><span class="cl">Livre</span><span id="nMod">20 módulos · 40 aulas</span></div>
       <p id="heroTxt">A IA como uma equipe trabalhando para você. Comece pelo Módulo 1 e siga o caminho.</p>
       <div class="bts"><button class="btn bw" id="bCont">▶ Começar</button><button class="btn bg" id="bInfo">ⓘ Ver módulo</button></div>
     </div>
@@ -177,9 +177,11 @@ const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const store={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
-let KEY=null,MODS=[],PROG={};
-const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa'];
-async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},KEY,u.slice(12))}
+let KEY=null,KEY2=null,MODS=[],PROG={};
+const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa','Faça você mesmo'];
+async function dec(buf,k=KEY){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
+// Módulos extras (21 em diante): chave própria, guardada em extras.json e protegida pela chave do curso
+async function extras(){try{const j=await fetch('extras.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});KEY2=await crypto.subtle.importKey('raw',await dec(ub(j.k)),'AES-GCM',false,['decrypt']);const l=JSON.parse(DEC.decode(await dec(await fetch('extras.bin?v='+j.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY2)));MODS=MODS.filter(m=>!l.some(x=>x.id===m.id)).concat(l)}catch(e){}}
 async function uid(email){return hex(await crypto.subtle.digest('SHA-256',ENC.encode('wc-curso:'+email.trim().toLowerCase())))}
 async function entrar(email,senha,keep){
   const ac=await fetch('acessos.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
@@ -196,6 +198,7 @@ async function entrar(email,senha,keep){
 async function abrir(raw){
   KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   MODS=JSON.parse(DEC.decode(await dec(await fetch('conteudo.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}))));
+  await extras();
   try{PROG=JSON.parse(store.get('wc_prog_'+store.get('wc_u'))||'{}')}catch(e){PROG={}}
   $('#login').classList.add('hid'); $('#app').classList.remove('hid'); montar();
 }
@@ -206,16 +209,16 @@ const fmt=s=>Math.floor(s/60)+' min'+(s%60?' '+s%60+'s':'');
 function proxima(){return aulas().find(a=>!PROG[a])}
 function montar(){
   const feitas=aulas().filter(a=>PROG[a]).length;
-  $('#pBar').style.width=(feitas/40*100)+'%'; $('#pTxt').textContent=feitas+' de 40';
-  const nx=proxima(); const m=nx?MODS.find(x=>x.id==parseInt(nx)):MODS[19];
-  $('#heroTxt').textContent= feitas===0?'A IA como uma equipe trabalhando para você. Comece pelo Módulo 1 e siga o caminho.': nx?`Continue de onde parou: Módulo ${m.id} — ${m.titulo}.`:'Parabéns! Você concluiu as 40 aulas. Reveja qualquer módulo quando quiser.';
+  const tot=aulas().length; $('#pBar').style.width=(feitas/tot*100)+'%'; $('#pTxt').textContent=feitas+' de '+tot; $('#nMod').textContent=MODS.length+' módulos · '+tot+' aulas';
+  const nx=proxima(); const m=nx?MODS.find(x=>x.id==parseInt(nx)):MODS[MODS.length-1];
+  $('#heroTxt').textContent= feitas===0?'A IA como uma equipe trabalhando para você. Comece pelo Módulo 1 e siga o caminho.': nx?`Continue de onde parou: Módulo ${m.id} — ${m.titulo}.`:'Parabéns! Você concluiu todas as aulas. Reveja qualquer módulo quando quiser.';
   $('#bCont').textContent= feitas===0?'▶ Começar':nx?'▶ Continuar':'↻ Rever do início';
   $('#bCont').onclick=()=>tocar(nx||'1e'); $('#bInfo').onclick=()=>modal(m.id);
   const R=$('#rows'); R.innerHTML='';
   const cont=MODS.filter(x=>(PROG[x.id+'e']||PROG[x.id+'p'])&&!(PROG[x.id+'e']&&PROG[x.id+'p']));
   if(cont.length) R.appendChild(fileira('Continue assistindo','',cont,'cont'));
   const top=fileira('Comece por aqui: os 5 primeiros passos','',MODS.slice(0,5),'top'); top.classList.add('top10'); R.appendChild(top);
-  TRILHAS.forEach((t,i)=>R.appendChild(fileira(`Trilha ${i+1}: ${t}`,'5 módulos',MODS.filter(x=>x.trilha===t),'t'+i)));
+  TRILHAS.forEach((t,i)=>{const l=MODS.filter(x=>x.trilha===t);if(l.length)R.appendChild(fileira(`Trilha ${i+1}: ${t}`,l.length+' módulos',l,'t'+i));$('[data-go=t'+i+']')?.classList.toggle('hid',!l.length)});
 }
 function fileira(titulo,sub,ms,id){
   const s=document.createElement('section'); s.className='row'; s.id=id;
@@ -258,7 +261,7 @@ async function tocar(a){
   $('#pT').textContent=`Aula ${m.id}.${a.endsWith('e')?1:2} · ${m.titulo}`;
   $('#player').classList.remove('hid'); $('#pL').classList.remove('hid'); $('#vid').classList.add('hid'); $('#pN').classList.add('hid');
   document.body.style.overflow='hidden';
-  try{const buf=await fetch('v/'+vkey(a)+'.bin').then(r=>r.arrayBuffer()); const mp4=await dec(buf);
+  try{const buf=await fetch('v/'+vkey(a)+'.bin').then(r=>r.arrayBuffer()); const mp4=await dec(buf,m.id>20?KEY2:KEY);
     if(ATUAL!==a) return; if(URLV) URL.revokeObjectURL(URLV); URLV=URL.createObjectURL(new Blob([mp4],{type:'video/mp4'}));
     const v=$('#vid'); v.src=URLV; $('#pL').classList.add('hid'); v.classList.remove('hid'); v.play().catch(()=>{});
   }catch(e){$('#pL').innerHTML='Não foi possível carregar a aula. Verifique a internet e tente de novo.'}

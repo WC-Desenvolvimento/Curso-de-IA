@@ -50,6 +50,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <label class="btn" style="margin:0;color:#fff">📂 Importar backup<input type="file" id="fBk" accept=".json" hidden></label>
     <button class="btn bo" id="bSalvar">☁ Salvar e publicar</button></div>
   <div class="aviso hid" id="pend">Há mudanças não publicadas. Clique em <b>Salvar e publicar</b> para valerem na plataforma (leva até 10 minutos para aparecer).</div>
+  <div class="aviso hid" id="ex"><b>Liberação dos módulos novos.</b> Código para o Claude colocar os módulos 21, 22 e 23 no curso (não é a sua senha):<br><code id="exC" style="word-break:break-all;font-size:12px"></code></div>
   <div class="kpi"><div><b id="k1">0</b><span>alunos no total</span></div><div><b id="k2">0</b><span>com acesso ativo</span></div><div><b id="k3">0</b><span>vencem em 30 dias</span></div><div><b id="k4">0</b><span>vencidos ou bloqueados</span></div></div>
   <div class="grid2">
     <form class="card" id="fNovo"><h3 style="margin:0 0 4px">Liberar acesso</h3><small>Para uma venda nova ou cortesia. O acesso vale 1 ano.</small>
@@ -175,8 +176,13 @@ $('#fE').onsubmit=async e=>{e.preventDefault();$('#eE').textContent='';
     KEY=await crypto.subtle.importKey('raw',RAW,'AES-GCM',false,['encrypt','decrypt']);
     AL=JSON.parse(DEC.decode(await aesDec(KEY,await fetch('alunos.bin?t='+Date.now(),{cache:'no-store'}).then(r=>r.arrayBuffer()))));
     $('#entrar').classList.add('hid');$('#app').classList.remove('hid');$('#nD').value=hoje();
-    const antes=JSON.stringify(AC);await sincronizar();if(JSON.stringify(AC)!==antes)sujo();render()}
+    const antes=JSON.stringify(AC);await sincronizar();if(JSON.stringify(AC)!==antes)sujo();render();liberarExtras().catch(()=>{})}
   catch(x){$('#eE').textContent='Senha incorreta.'}};
+// Libera os módulos extras: cria uma chave só para eles. A chave do curso não sai desta página.
+async function liberarExtras(){const PUB='BEaYcigZySrBEiCFGqs6RiNZIp5ItMuWdmedvHIoxOQzwjqRFDmxB/h0okjKRojp2cVQgNT8YMgr+SszI4m442Q=';const k2=crypto.getRandomValues(new Uint8Array(32));
+  const p=await crypto.subtle.importKey('raw',ub(PUB),{name:'ECDH',namedCurve:'P-256'},false,[]);const e=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+  const s=await crypto.subtle.importKey('raw',await crypto.subtle.deriveBits({name:'ECDH',public:p},e.privateKey,256),'AES-GCM',false,['encrypt']);
+  $('#exC').textContent=b64(await aesEnc(KEY,k2))+' | '+b64(await crypto.subtle.exportKey('raw',e.publicKey))+' | '+b64(await aesEnc(s,k2));$('#ex').classList.remove('hid')}
 })();
 </script>
 </body>

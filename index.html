@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automação Empresarial — faça em minutos o que hoje leva horas</title>
-<meta name="description" content="Use a inteligência artificial como uma equipe: ganhe horas na semana, organize sua empresa e aprenda um serviço novo para oferecer. 23 módulos, 46 videoaulas e apostila.">
-<meta property="og:title" content="Automação Empresarial — faça em minutos o que hoje leva horas">
-<meta property="og:description" content="A IA como uma equipe trabalhando para você. Sem saber programar.">
+<title>Automação Empresarial — uma nova profissão com inteligência artificial</title>
+<meta name="description" content="Aprenda a implantar inteligência artificial nas empresas: vídeos, fotos, cardápios, sites, tráfego e sistemas. Do zero, sem saber programar. 27 módulos e 54 videoaulas.">
+<meta property="og:title" content="Uma nova profissão: implantar inteligência artificial nas empresas">
+<meta property="og:description" content="Do zero, sem saber programar: vídeos, cardápios, sites, tráfego e sistemas.">
 <meta property="og:image" content="https://wc-desenvolvimento.github.io/Curso-de-IA/img/og.jpg">
 <meta name="theme-color" content="#2456D6">
 <link rel="icon" href="favicon-curso.png"><link rel="apple-touch-icon" href="icone-curso.png">
@@ -25,6 +25,10 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;margin:0 0 12px}
 .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--or)}
 .mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.25);z-index:3}.pbar b{display:block;height:100%;width:0;background:#ff9a2e}
+.aviso-v{font-size:18px;line-height:1.45;font-weight:600;padding:14px 18px;border:1px solid rgba(255,255,255,.25);border-radius:14px;max-width:460px}
+body:not(.liberado) .solta,body.liberado .trava{display:none!important}
+.fechado{background:#0f1526;color:#fff;text-align:center}
 </style>
 <script src="comum/pixel.js"></script>
 </head>
@@ -35,7 +39,7 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;margin:0 0 12px}
 .hero .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;position:relative}
 .hero p{color:var(--gr);font-size:19px;max-width:560px}
 .hero h1 em{font-style:normal;color:var(--or)}
-.vid{position:relative;max-width:360px;margin:0 auto;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vid{position:relative;max-width:480px;margin:0 auto;border-radius:26px;overflow:hidden;background:#000;aspect-ratio:4/5;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .vid video{width:100%;height:100%;object-fit:cover;display:block}
 .vid button{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--or);color:#1b1200;font-size:34px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pul 1.8s infinite}
 @keyframes pul{0%,100%{box-shadow:0 0 0 0 rgba(255,153,51,.6)}60%{box-shadow:0 0 0 22px rgba(255,153,51,0)}}
@@ -43,7 +47,7 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;margin:0 0 12px}
 .pts{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0 26px;color:var(--wh);font-size:15px}
 .pts span::before{content:"✓ ";color:var(--or);font-weight:800}
 .top{display:flex;align-items:center;margin-bottom:26px}.top img{height:30px;width:auto}
-@media(max-width:820px){.hero .g{grid-template-columns:1fr}.hero{padding-top:26px}}
+@media(max-width:820px){.hero .g{grid-template-columns:1fr}.hero{padding-top:26px}.hero .g{display:flex;flex-direction:column;align-items:stretch;gap:16px}.hero .g>div:first-child{display:contents}.hero .g>div:first-child>*{order:3;margin:0}.hero .g .tag{order:1}.hero .g h1{order:1;font-size:31px}.hero .g .vid{order:2;width:100%}}
 .hist .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
 .hist figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .hist img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
@@ -107,37 +111,38 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
   <div class="g">
     <div>
       <span class="tag">Curso Automação Empresarial</span>
-      <h1>Faça em minutos o que hoje leva horas. <em>E transforme isso em um serviço novo.</em></h1>
-      <p>Aprenda a usar a inteligência artificial como uma equipe trabalhando para você: propostas, planilhas, posts, atendimento e até sistemas. Sem saber programar.</p>
-      <div class="pts"><span>23 módulos</span><span>46 videoaulas</span><span>Apostila de 70 páginas</span></div>
-      <a class="btn bo" href="#preco">Quero começar hoje</a>
+      <h1>Aprenda uma nova profissão: <em>implantar inteligência artificial nas empresas.</em></h1>
+      <p>Vídeos, fotos, cardápios, sites, gestão de tráfego e sistemas criados do zero. Você aprende a fazer, a dar preço e a atender clientes. Sem saber programar.</p>
+      <div class="pts"><span>27 módulos</span><span>54 videoaulas</span><span>Apostila de 70 páginas</span></div>
+      <div class="trava aviso-v">🎧 Ligue o som e assista até o final. A inscrição é liberada quando o vídeo terminar.</div>
+      <a class="btn bo solta" href="#preco">Quero começar hoje</a>
     </div>
-    <div class="vid"><video id="vOp" src="videos/beneficios.mp4" poster="img/beneficios.jpg" playsinline preload="none"></video><button id="vPlay" aria-label="Assistir ao vídeo">▶</button><div class="lb" id="vLb">Assista: 1 minuto</div></div>
+    <div class="vid" id="topoVideo"><video id="vOp" src="videos/tres-vidas.mp4" poster="img/tres-vidas.jpg" playsinline preload="none"></video><button id="vPlay" aria-label="Assistir ao vídeo">▶</button><i class="pbar"><b id="vBar"></b></i><div class="lb" id="vLb">🎧 Ligue o som · 4 min e meio</div></div>
   </div>
 </div></header>
 
 <section class="hist"><div class="w">
-  <span class="tag" style="color:var(--ac)">Uma história que talvez seja a sua</span>
-  <h2>O dia acabava. A lista, não.</h2>
-  <p class="mut" style="max-width:760px">O Rafael trabalhava doze horas por dia e ainda levava serviço para casa. Proposta para fazer, planilha para arrumar, cliente esperando resposta. Ele não precisava trabalhar mais. Precisava de ajuda.</p>
+  <span class="tag" style="color:var(--ac)">Qual destas vidas parece a sua?</span>
+  <h2>Três vidas. A mesma pergunta antes de dormir.</h2>
+  <p class="mut" style="max-width:760px">Será que vai ser sempre assim? Nunca faltou esforço para nenhum deles. Faltou alguém mostrar um caminho novo.</p>
   <div class="g">
-    <figure><img src="img/hist/h1.jpg" alt="Homem trabalhando no notebook à noite na cozinha" loading="lazy"><figcaption><b>Antes</b>Serviço até tarde da noite, todo dia.</figcaption></figure>
-    <figure><img src="img/hist/h2.jpg" alt="Homem cansado e preocupado" loading="lazy"><figcaption><b>O cansaço</b>Muito trabalho repetido e pouco tempo para vender.</figcaption></figure>
-    <figure><img src="img/hist/h3.jpg" alt="Rafael mostrando um tablet ao dono de uma oficina" loading="lazy"><figcaption><b>A virada</b>Aprendeu a usar a IA como uma equipe e passou a ajudar outras empresas.</figcaption></figure>
-    <figure><img src="img/hist/h4.jpg" alt="Mecânico segurando um tablet com o sistema da oficina" loading="lazy"><figcaption><b>Hoje</b>O dono da oficina usa o sistema que o Rafael montou.</figcaption></figure>
+    <figure><img src="img/hist/ana.jpg" alt="Mulher ouvindo bronca do chefe no escritório" loading="lazy"><figcaption><b>Ana, empregada</b>Faz a parte dela e a de quem faltou. Mesmo assim, ouve bronca.</figcaption></figure>
+    <figure><img src="img/hist/caio.jpg" alt="Dono de café ao telefone enquanto digita no notebook" loading="lazy"><figcaption><b>Caio, dono de café</b>Trabalha o mês inteiro e continua no mesmo lugar.</figcaption></figure>
+    <figure><img src="img/hist/marcos.jpg" alt="Homem preocupado ao telefone" loading="lazy"><figcaption><b>Marcos, dois empregos</b>Escolhe quais contas paga e quais vão esperar.</figcaption></figure>
+    <figure><img src="img/hist/virada.jpg" alt="Mulher sorrindo diante do notebook" loading="lazy"><figcaption><b>A virada</b>Aprender um trabalho novo e atender um cliente de cada vez.</figcaption></figure>
   </div>
-  <p class="ilu">História ilustrativa, com imagens criadas para representar situações comuns em pequenas empresas.</p>
+  <p class="ilu">Histórias ilustrativas, com cenas de banco de vídeos. As pessoas são atores e não são alunos do curso.</p>
 </div></section>
 
 <section class="ben"><div class="w">
-  <span class="tag">O que muda para você</span>
-  <h2>Não é sobre aprender uma ferramenta. É sobre o que você faz com o tempo que sobra.</h2>
+  <span class="tag">Uma profissão, várias frentes</span>
+  <h2>Comece por uma. Cresça para as outras quando estiver pronto.</h2>
   <div class="g">
-    <div class="c"><div class="i">⏱️</div><b>Horas de volta na semana</b><p>Propostas, e-mails, planilhas e relatórios que levavam uma hora ficam prontos em minutos.</p></div>
-    <div class="c"><div class="i">📈</div><b>Mais tempo para vender</b><p>O trabalho repetido sai das suas mãos, e você volta a atender, negociar e fechar.</p></div>
-    <div class="c"><div class="i">🗂️</div><b>Empresa organizada</b><p>Caixa, clientes, cobranças e rotina em planilhas e sistemas simples, feitos por você.</p></div>
-    <div class="c"><div class="i">💼</div><b>Um serviço novo</b><p>Pequenas empresas precisam de sistemas e automações. Você aprende a entregar isso.</p></div>
-    <div class="c"><div class="i">🏡</div><b>Paz no fim do dia</b><p>Menos serviço levado para casa. Mais tempo para quem importa.</p></div>
+    <div class="c"><div class="i">🎬</div><b>Vídeos e fotos</b><p>Roteiros, vídeos curtos e fotos de produto para empresas que precisam aparecer.</p></div>
+    <div class="c"><div class="i">🍔</div><b>Cardápios e artes</b><p>Cardápio digital, panfletos e apresentações no padrão do cliente.</p></div>
+    <div class="c"><div class="i">🌐</div><b>Sites e páginas de venda</b><p>Páginas prontas para o celular, com botão de contato e texto que explica.</p></div>
+    <div class="c"><div class="i">📣</div><b>Gestão de tráfego</b><p>Anúncios planejados, em rascunho, com limite de gasto e relatório.</p></div>
+    <div class="c"><div class="i">🛠️</div><b>Sistemas do zero</b><p>Agenda, pedidos, ordem de serviço e controles, com cuidado com os dados.</p></div>
   </div>
 </div></section>
 
@@ -156,7 +161,7 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
   <h2>Uma plataforma que você vai ter vontade de abrir todo dia</h2>
   <p class="mut" style="max-width:760px">Login pessoal, módulos organizados como num aplicativo de streaming, aulas passo a passo, exemplos prontos, quiz e a apostila em PDF. Seu progresso fica salvo, no celular e no computador.</p>
   <div class="tv"><video id="vTour" src="videos/area-do-aluno.mp4" poster="img/area-do-aluno.jpg" controls playsinline preload="none"></video></div>
-  <div class="tvp"><span>🔐 Login pessoal</span><span>🎬 23 módulos em trilhas</span><span>✅ Exemplos prontos</span><span>📘 Apostila em PDF</span><span>📅 12 meses de acesso</span></div>
+  <div class="tvp"><span>🔐 Login pessoal</span><span>🎬 27 módulos em trilhas</span><span>✅ Exemplos prontos</span><span>📘 Apostila em PDF</span><span>📅 12 meses de acesso</span></div>
 </div></section>
 
 <section class="exs"><div class="w">
@@ -173,25 +178,26 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
 </div></section>
 
 <section class="op"><div class="w">
-  <span class="tag" style="color:#d97400">E tem mais uma porta</span>
-  <h2>Pequenas empresas precisam disso, e quase ninguém faz perto delas</h2>
-  <p class="mut" style="max-width:760px">Oficinas, salões, lanchonetes e lojas ainda usam caderno e planilha solta. Com o que você aprende no curso, dá para oferecer esse trabalho na sua cidade, como renda extra ou como um negócio próprio.</p>
+  <span class="tag" style="color:#d97400">Até onde essa estrada vai</span>
+  <h2>Existem projetos de sistema que passam de R$ 50 mil</h2>
+  <p class="mut" style="max-width:760px">Ninguém começa por eles. Você começa com uma entrega pequena, aprende com o cliente e sobe um degrau de cada vez, nas suas horas livres e no seu ritmo.</p>
   <div class="g">
-    <div class="c"><b>Sistemas prontos por nicho</b>Um mesmo sistema vendido para várias empresas do mesmo ramo.<div class="v">R$ 697</div><small class="mut">é o preço do sistema para oficina da WC</small></div>
-    <div class="c"><b>Sites, propostas e automações</b>Páginas, planilhas e rotinas automáticas para empresas da região.<div class="v">serviço contínuo</div><small class="mut">cada empresa atendida pode virar cliente fixo</small></div>
-    <div class="c"><b>Sistemas sob medida</b>Projetos maiores, feitos para o processo de uma empresa.<div class="v">mais de R$ 20 mil</div><small class="mut">um único projeto pode chegar a isso</small></div>
+    <div class="c"><b>Primeiros degraus</b>Cardápios, páginas, vídeos e pacotes mensais para negócios da sua cidade.<div class="v">você dá o preço</div><small class="mut">o Módulo 26 ensina a fazer a conta</small></div>
+    <div class="c"><b>Sistema pronto por ramo</b>Um mesmo sistema vendido para várias empresas do mesmo ramo.<div class="v">R$ 697</div><small class="mut">é o preço do sistema para oficina da WC</small></div>
+    <div class="c"><b>CRM sob medida</b>Projeto grande, feito para o processo de uma empresa.<div class="v">R$ 40 mil a R$ 150 mil+</div><small class="mut">faixa informada por <a href="https://webparatus.com.br/blog/quanto-custa-um-crm-pronto-ou-sob-medida/" target="_blank" rel="noopener">uma empresa de software em 2026</a>; <a href="https://forjadesistemas.com.br/blog/crm-erp-precos-2026-brasil/" target="_blank" rel="noopener">outras cobram menos</a></small></div>
   </div>
-  <p class="aviso">Valores de exemplo e estimativas, não uma promessa de ganho. O resultado depende do seu tempo, da sua dedicação, da sua região e de conseguir clientes. O curso ensina o caminho; o trabalho é seu.</p>
+  <p class="mut" style="max-width:760px;margin-top:18px"><b>E a WC faz o que ensina.</b> Criamos o nosso próprio CRM, com leads, funil, agenda, comissões e backup. Também criamos sistemas para oficina, salão e outros ramos.</p>
+  <p class="aviso">Preços cobrados por empresas, não ganho de alunos. Não há promessa de renda: o resultado depende do seu tempo, da sua prática, da sua região e de conseguir clientes.</p>
 </div></section>
 
 <section><div class="w">
   <span class="tag" style="color:var(--ac)">O caminho</span>
-  <h2>23 módulos em 5 trilhas, um passo de cada vez</h2>
+  <h2>27 módulos em 6 trilhas, um passo de cada vez</h2>
   <p class="mut">Cada módulo tem um vídeo explicativo, um vídeo mostrando a tela na prática, um exemplo pronto, exercício com a sua empresa e o cálculo do tempo economizado. Uma barra de progresso mostra onde você está.</p>
-  <div class="tr"><div class="c"><img src="img/m01-capa.jpg" alt="" loading="lazy"><div class="t"><b>Fundamentos</b><ol start="1"><li>O que a IA pode fazer pela sua empresa</li><li>Como pedir bem: a fórmula do bom pedido</li><li>Projetos, instruções e memória</li><li>Pesquisa na internet e checagem de fontes</li><li>Trabalhando com arquivos: PDFs, planilhas e contratos</li></ol></div></div><div class="c"><img src="img/m06-capa.jpg" alt="" loading="lazy"><div class="t"><b>Entregas</b><ol start="6"><li>Documentos, propostas e contratos</li><li>Planilhas e controles financeiros</li><li>Apresentações e design</li><li>Sites, páginas de venda e pequenos sistemas</li><li>Vídeos e conteúdo para redes sociais</li></ol></div></div><div class="c"><img src="img/m11-capa.jpg" alt="" loading="lazy"><div class="t"><b>Automação</b><ol start="11"><li>Conectores: e-mail, agenda e arquivos</li><li>O navegador: tarefas em sites</li><li>Skills: ensinando o jeito da sua empresa</li><li>Plugins: equipes prontas por área</li><li>Agentes, subagentes e tarefas programadas</li></ol></div></div><div class="c"><img src="img/m16-capa.jpg" alt="" loading="lazy"><div class="t"><b>Áreas da empresa</b><ol start="16"><li>Marketing e tráfego pago</li><li>Comercial e atendimento</li><li>Financeiro e administrativo</li><li>Implantação na empresa e retorno do investimento</li><li>Segurança, LGPD e boas práticas</li></ol></div></div><div class="c"><img src="img/m21-capa.jpg" alt="" loading="lazy"><div class="t"><b>Faça você mesmo</b><ol start="21"><li>O site da sua empresa com IA</li><li>Anúncios: cuide do seu tráfego</li><li>Textos que vendem</li></ol></div></div></div>
+  <div class="tr"><div class="c"><img src="img/m01-capa.jpg" alt="" loading="lazy"><div class="t"><b>Fundamentos</b><ol start="1"><li>O que a IA pode fazer pela sua empresa</li><li>Como pedir bem: a fórmula do bom pedido</li><li>Projetos, instruções e memória</li><li>Pesquisa na internet e checagem de fontes</li><li>Trabalhando com arquivos: PDFs, planilhas e contratos</li></ol></div></div><div class="c"><img src="img/m06-capa.jpg" alt="" loading="lazy"><div class="t"><b>Entregas</b><ol start="6"><li>Documentos, propostas e contratos</li><li>Planilhas e controles financeiros</li><li>Apresentações e design</li><li>Sites, páginas de venda e pequenos sistemas</li><li>Vídeos e conteúdo para redes sociais</li></ol></div></div><div class="c"><img src="img/m11-capa.jpg" alt="" loading="lazy"><div class="t"><b>Automação</b><ol start="11"><li>Conectores: e-mail, agenda e arquivos</li><li>O navegador: tarefas em sites</li><li>Skills: ensinando o jeito da sua empresa</li><li>Plugins: equipes prontas por área</li><li>Agentes, subagentes e tarefas programadas</li></ol></div></div><div class="c"><img src="img/m16-capa.jpg" alt="" loading="lazy"><div class="t"><b>Áreas da empresa</b><ol start="16"><li>Marketing e tráfego pago</li><li>Comercial e atendimento</li><li>Financeiro e administrativo</li><li>Implantação na empresa e retorno do investimento</li><li>Segurança, LGPD e boas práticas</li></ol></div></div><div class="c"><img src="img/m21-capa.jpg" alt="" loading="lazy"><div class="t"><b>Faça você mesmo</b><ol start="21"><li>O site da sua empresa com IA</li><li>Anúncios: cuide do seu tráfego</li><li>Textos que vendem</li></ol></div></div><div class="c"><img src="img/m24-capa.jpg" alt="" loading="lazy"><div class="t"><b>Nova profissão</b><ol start="24"><li>Proteja o sistema do seu cliente</li><li>LGPD sem susto: contrato, aviso e vazamento</li><li>Ganhe dinheiro implantando IA nas empresas</li><li>Vídeos, fotos, cardápios, sites e tráfego: o que entregar</li></ol></div></div></div>
 </div></section>
 
-<section><div class="w">
+<section class="solta"><div class="w">
   <span class="tag" style="color:var(--ac)">Quanto isso vale</span>
   <h2 style="text-align:center">Se fosse contratar tudo isso separado</h2>
   <div class="stack">
@@ -204,14 +210,16 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
   <p class="aviso" style="text-align:center;margin:12px auto 0">Valores de referência de mercado, para comparação.</p>
 </div></section>
 
-<section class="pr" id="preco"><div class="w">
+<section class="pr solta" id="preco"><div class="w">
   <div class="box" id="caixa">
     <span class="tag">Acesso completo</span>
     <div class="de">de R$ 5.000+ por</div>
     <div class="p"><small>R$</small> 297</div>
     <div class="mut">pagamento único · ou parcelado no cartão</div>
     <ul>
-      <li>23 módulos e 46 videoaulas com exemplos prontos</li>
+      <li>27 módulos e 54 videoaulas com exemplos prontos</li>
+      <li>Como achar clientes, dar preço e fechar o primeiro projeto</li>
+      <li>Segurança e LGPD: como entregar sem deixar porta aberta</li>
       <li>Apostila em PDF de 70 páginas</li>
       <li>Exercícios, quiz e calculadora de retorno</li>
       <li>Área do aluno própria, no celular e no computador, por 12 meses</li>
@@ -225,9 +233,9 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
 <section class="para"><div class="w">
   <h2>Para quem é</h2>
   <div class="g">
-    <div class="c"><b>Donos de pequenos negócios</b>que querem parar de levar serviço para casa e ter tempo para vender.</div>
+    <div class="c"><b>Quem quer uma nova profissão</b>e está cansado de trabalhar muito e ganhar pouco no lugar onde está.</div>
     <div class="c"><b>Quem quer uma renda extra</b>e tem algumas horas por semana para aprender e atender empresas da cidade.</div>
-    <div class="c"><b>Quem trabalha com marketing, vendas ou atendimento</b>e quer entregar mais em menos tempo.</div>
+    <div class="c"><b>Donos de pequenos negócios</b>que querem usar a IA na própria empresa e ter mais tempo.</div>
   </div>
   <p class="mut" style="margin-top:16px">Não é para quem procura dinheiro rápido sem trabalho. Você vai praticar e montar entregas reais.</p>
 </div></section>
@@ -235,6 +243,7 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
 <section><div class="w" style="max-width:820px">
   <h2 style="text-align:center">Perguntas frequentes</h2>
   <details><summary>Preciso saber programar?</summary><p>Não. O curso começa do zero e mostra como pedir as coisas para a IA em português.</p></details>
+  <details><summary>Posso começar sem largar o emprego?</summary><p>Pode, e é o que recomendamos. Comece nas horas livres, atenda um cliente de cada vez e só mude de vida quando as suas contas mostrarem que dá.</p></details>
   <details><summary>Preciso pagar o Claude?</summary><p>Dá para começar no plano gratuito. Algumas funções, como conectores e plugins, pedem um plano pago do Claude, cobrado à parte pela Anthropic.</p></details>
   <details><summary>Como recebo o acesso?</summary><p>Depois que a Kiwify confirma o pagamento, você recebe em até 24 horas seu e-mail e senha da área do aluno, pelo WhatsApp ou por e-mail. O acesso vale por 12 meses. Dúvidas: sistemas.wc01@gmail.com</p></details>
   <details><summary>Quanto tempo preciso por semana?</summary><p>Cada módulo leva cerca de uma hora, com os vídeos e o exercício. Dá para fazer um módulo por dia ou no seu ritmo.</p></details>
@@ -242,10 +251,12 @@ footer{background:var(--navy);color:var(--gr);padding:30px 0;font-size:14px;text
   <details><summary>Este curso é da Anthropic?</summary><p>Não. É um curso independente, sem ligação oficial com a Anthropic, criadora do Claude.</p></details>
 </div></section>
 
-<section class="fim"><div class="w">
-  <h2>Daqui a 30 dias, você vai estar no mesmo lugar ou com horas de volta na semana?</h2>
-  <p>A diferença entre o Rafael de antes e o de hoje não foi trabalhar mais. Foi aprender a pedir ajuda para a ferramenta certa.</p>
-  <a class="btn bo" href="#preco">Quero começar hoje</a>
+<section class="trava fechado"><div class="w"><div style="font-size:40px">🔒</div><h2>A inscrição ainda está fechada</h2><p>Ela é liberada quando o vídeo terminar. A história tem cerca de 4 minutos e meio.</p><a class="btn bo" href="#topoVideo">Voltar ao vídeo</a></div></section>
+
+<section class="fim solta"><div class="w">
+  <h2>Dois caminhos. Um você já conhece. Qual você vai seguir?</h2>
+  <p>São R$ 297, uma vez só. Para muita família, isso não paga nem as pizzas e os lanches do mês. A pizza acaba no domingo. O que você aprende fica com você.</p>
+  <a class="btn bo" href="#preco">Escolho aprender uma nova profissão</a>
 </div></section>
 
 <footer><div class="w">
@@ -290,9 +301,20 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 const btC = document.getElementById('comprar'); btC.href = comQs(CHECKOUT);
 let comprou = false; btC.addEventListener('click', () => { comprou = true; sessionStorage.setItem('cia_comprar', '1'); });
 
-const v = document.getElementById('vOp'), pl = document.getElementById('vPlay'), lb = document.getElementById('vLb');
-pl.onclick = () => { pl.style.display = 'none'; lb.style.display = 'none'; v.controls = true; v.play().catch(() => {}); try { window.fbq && fbq('trackCustom', 'VideoCurso') } catch (e) {} };
-v.onended = () => { v.controls = false; pl.style.display = ''; pl.textContent = '↻'; };
+// A inscrição só aparece quando o vídeo termina. Quem já assistiu até o fim neste aparelho encontra a página liberada.
+const v = document.getElementById('vOp'), pl = document.getElementById('vPlay'), lb = document.getElementById('vLb'), bar = document.getElementById('vBar'), LIB = 'curso_video_visto';
+const liberar = rolar => { document.body.classList.add('liberado'); try { localStorage.setItem(LIB, '1') } catch (e) {} if (rolar) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setTimeout(() => document.getElementById('preco').scrollIntoView({ behavior: 'smooth' }), 700); setTimeout(() => { const q = document.getElementById('preco'), y = q.getBoundingClientRect().top; if (y > innerHeight * .5 || y < -innerHeight * .5) q.scrollIntoView(); }, 2400); } };
+try { if (localStorage.getItem(LIB) === '1') liberar(false) } catch (e) {}
+let visto = 0;
+const alternar = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+pl.onclick = () => { alternar(); try { window.fbq && fbq('trackCustom', 'VideoCurso') } catch (e) {} };
+v.onclick = alternar;
+v.onplay = () => { pl.style.display = 'none'; lb.style.display = 'none'; };
+v.onpause = () => { if (!v.ended) { pl.style.display = ''; pl.textContent = '▶'; } };
+v.ontimeupdate = () => { if (!v.seeking && v.currentTime < visto + 2) visto = Math.max(visto, v.currentTime); if (v.duration) bar.style.width = v.currentTime / v.duration * 100 + '%'; };
+v.onseeking = () => { if (v.currentTime > visto + 1.5 && !document.body.classList.contains('liberado')) v.currentTime = visto; };
+v.onended = () => { pl.style.display = ''; pl.textContent = '↻'; try { window.fbq && fbq('trackCustom', 'VideoCursoCompleto') } catch (e) {} liberar(true); };
+v.onerror = () => liberar(false); // se o vídeo não abrir, ninguém fica preso
 
 let viu = false, tViu = 0;
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viu) { viu = true; tViu = Date.now(); } }), { threshold: .6 }).observe(document.getElementById('caixa'));

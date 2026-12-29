@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automação Empresarial — Área do aluno</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://rmmcqjumduheloncnurn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0AA5DF">
 <link rel="icon" href="favicon-aulas.png"><link rel="apple-touch-icon" href="icone-aulas.png">
 <style>
@@ -145,7 +147,7 @@ header.top .sp{flex:1}
 <div id="app" class="hid">
   <header class="top" id="topo">
     <img src="logo.png" alt="WC">
-    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button><button data-go="t4" class="hid">Faça você mesmo</button></nav>
+    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button><button data-go="t4" class="hid">Faça você mesmo</button><button data-go="t5" class="hid">Nova profissão</button></nav>
     <div class="sp"></div>
     <div class="prog" title="Seu progresso"><i><b id="pBar" style="width:0"></b></i><span id="pTxt">0 de 40</span></div>
     <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="bMenu">☰</button>
@@ -187,11 +189,13 @@ const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const store={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
-let KEY=null,KEY2=null,MODS=[],PROG={};
-const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa','Faça você mesmo'];
+let KEY=null,KEY2=null,KEY3=null,MODS=[],PROG={};
+const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa','Faça você mesmo','Nova profissão'];
 async function dec(buf,k=KEY){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
 // Módulos extras (21 em diante): chave própria, guardada em extras.json e protegida pela chave do curso
 async function extras(){try{const j=await fetch('extras.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});KEY2=await crypto.subtle.importKey('raw',await dec(ub(j.k)),'AES-GCM',false,['decrypt']);const l=JSON.parse(DEC.decode(await dec(await fetch('extras.bin?v='+j.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY2)));MODS=MODS.filter(m=>!l.some(x=>x.id===m.id)).concat(l)}catch(e){}}
+// Módulos 24 em diante (trilha Nova profissão) e reforços dos módulos antigos: terceira chave, também protegida pela chave do curso
+async function extras3(){try{const j=await fetch('extras3.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});KEY3=await crypto.subtle.importKey('raw',await dec(ub(j.k)),'AES-GCM',false,['decrypt']);const d=JSON.parse(DEC.decode(await dec(await fetch('extras3.bin?v='+j.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY3)));MODS=MODS.filter(m=>!d.mods.some(x=>x.id===m.id)).concat(d.mods);MODS.forEach(m=>{const x=d.melhorias[m.id];if(x)m.texto=m.texto.concat(x)})}catch(e){}}
 async function uid(email){return hex(await crypto.subtle.digest('SHA-256',ENC.encode('wc-curso:'+email.trim().toLowerCase())))}
 // Login no banco (Supabase). A chave das aulas só vem para quem tem acesso ativo e não fica guardada no aparelho.
 const API='https://rmmcqjumduheloncnurn.supabase.co/rest/v1/rpc/',APIK='sb_publishable_tJfTO_sXXJedllCbBI0WaQ_XFUkE0C6';
@@ -209,7 +213,7 @@ async function entrar(email,senha,keep){
 async function abrir(raw){
   KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   MODS=JSON.parse(DEC.decode(await dec(await fetch('conteudo.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}))));
-  await extras();
+  await extras(); await extras3();
   try{PROG=JSON.parse(store.get('wc_prog_'+store.get('wc_u'))||'{}')}catch(e){PROG={}}
   $('#login').classList.add('hid'); $('#app').classList.remove('hid'); montar();
 }
@@ -272,7 +276,7 @@ async function tocar(a){
   $('#pT').textContent=`Aula ${m.id}.${a.endsWith('e')?1:2} · ${m.titulo}`;
   $('#player').classList.remove('hid'); $('#pL').classList.remove('hid'); $('#vid').classList.add('hid'); $('#pN').classList.add('hid');
   document.body.style.overflow='hidden';
-  try{const buf=await fetch('v/'+vkey(a)+'.bin').then(r=>r.arrayBuffer()); const mp4=await dec(buf,m.id>20?KEY2:KEY);
+  try{const buf=await fetch('v/'+vkey(a)+'.bin').then(r=>r.arrayBuffer()); const mp4=await dec(buf,m.id>23?KEY3:m.id>20?KEY2:KEY);
     if(ATUAL!==a) return; if(URLV) URL.revokeObjectURL(URLV); URLV=URL.createObjectURL(new Blob([mp4],{type:'video/mp4'}));
     const v=$('#vid'); v.src=URLV; $('#pL').classList.add('hid'); v.classList.remove('hid'); v.play().catch(()=>{});
   }catch(e){$('#pL').innerHTML='Não foi possível carregar a aula. Verifique a internet e tente de novo.'}

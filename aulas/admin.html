@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administrador — Automação Empresarial</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://rmmcqjumduheloncnurn.supabase.co wss://rmmcqjumduheloncnurn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#475569">
 <link rel="icon" href="favicon-painel.png"><link rel="apple-touch-icon" href="icone-painel.png">
 <style>
@@ -72,6 +74,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <script src="supabase-2.121.0.js"></script>
 <script>
 (()=>{
+// não abre dentro da página de outra pessoa (evita clique enganado)
+if(self!==top){document.body.textContent='Abra o painel direto pelo endereço oficial.';return}
 const $=s=>document.querySelector(s);
 const LINK='https://wc-desenvolvimento.github.io/Curso-de-IA/aulas/';
 const sb=supabase.createClient('https://rmmcqjumduheloncnurn.supabase.co','sb_publishable_tJfTO_sXXJedllCbBI0WaQ_XFUkE0C6');

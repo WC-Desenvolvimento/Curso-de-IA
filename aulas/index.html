@@ -114,6 +114,7 @@ header.top .sp{flex:1}
 #dSenha{background:#151821;color:#eef1f6;border:1px solid #333847;border-radius:14px;width:92%;max-width:400px;padding:22px}#dSenha::backdrop{background:rgba(0,0,0,.7)}#dSenha h3{margin:0 0 6px}
 #dSenha label{display:block;font-size:13px;color:#98a1b1;margin:12px 0 5px}#dSenha input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid #333847;background:#1b1f29;color:#fff;font:inherit}
 #dSenha .err{color:#ff8a8a;font-size:14px;margin-top:10px}.dbt{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.dg{background:#151821;color:#eef1f6;border:1px solid #333847;border-radius:14px;width:92%;max-width:440px;padding:22px}.dg::backdrop{background:rgba(0,0,0,.7)}.dg h3{margin:0 0 6px}.dg label{display:block;font-size:13px;color:#98a1b1;margin:12px 0 5px}.dg input,.dg select,.dg textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid #333847;background:#1b1f29;color:#fff;font:inherit;font-size:16px}.dg .dbt{flex-wrap:wrap}.dg .err{color:#ffc37a;font-size:14px;margin-top:10px}
 /* player */
 #player{position:fixed;inset:0;background:#000;z-index:60;display:flex;align-items:center;justify-content:center}
 #player video{width:100%;height:100%;max-height:100vh;background:#000}
@@ -153,6 +154,9 @@ header.top .sp{flex:1}
     <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="bMenu">☰</button>
       <div class="dd">
         <button id="bApost">📘 Baixar a apostila (PDF)</button>
+        <button id="bApost2">📗 Baixar a apostila 2: Nova profissão (PDF)</button>
+        <button id="bCert">🎓 Meu certificado</button>
+        <button id="bSup">🎧 Suporte</button>
         <button id="bExp">💾 Fazer backup do meu progresso</button>
         <label>📂 Importar backup do progresso<input type="file" id="fImp" accept=".json" hidden></label>
         <button id="bSenha">🔑 Trocar minha senha</button>
@@ -178,6 +182,16 @@ header.top .sp{flex:1}
   <label for="sn2">Repita a nova senha</label><input type="password" id="sn2" autocomplete="new-password" required>
   <div class="err" id="eSenha" role="alert"></div>
   <div class="dbt"><button class="btn bg" type="button" onclick="this.closest('dialog').close()">Cancelar</button><button class="btn bo">Trocar senha</button></div></form></dialog>
+<dialog id="dCert" class="dg"><form id="fCert"><h3>🎓 Meu certificado</h3><p id="cMsg" class="nota"></p>
+  <div id="cForm"><label for="cNome">Nome completo, como vai aparecer</label><input id="cNome" maxlength="70" autocomplete="name" required>
+  <p class="nota">Certificado de conclusão de curso livre. Não é diploma de curso técnico ou superior.</p></div>
+  <div class="err" id="eCert" role="alert"></div>
+  <div class="dbt"><button class="btn bg" type="button" onclick="this.closest('dialog').close()">Fechar</button><button class="btn bo" id="bCertB">Baixar em PDF</button></div></form></dialog>
+<dialog id="dSup" class="dg"><form id="fSup"><h3>🎧 Suporte do curso</h3><p class="nota">Conte onde travou. A mensagem abre pronta no seu e-mail, é só enviar. Nunca mande a sua senha.</p>
+  <label for="sMod">Sobre qual módulo?</label><select id="sMod"></select>
+  <label for="sTxt">O que aconteceu?</label><textarea id="sTxt" rows="5" maxlength="1500" required placeholder="Ex.: no passo 3, a planilha não abriu no celular."></textarea>
+  <div class="err" id="eSup" role="status"></div>
+  <div class="dbt"><button class="btn bg" type="button" onclick="this.closest('dialog').close()">Fechar</button><button class="btn bg" type="button" id="bSupC">Copiar</button><button class="btn bo">Abrir no e-mail</button></div></form></dialog>
 <div class="ov hid" id="ov"><div class="md" id="md"></div></div>
 <div id="player" class="hid"><button class="x" id="pX">← Voltar</button><div class="tt" id="pT"></div><div class="load" id="pL"><div class="sp1"></div>Carregando a aula…</div><video id="vid" controls playsinline class="hid"></video><button class="btn bw nx hid" id="pN">Próxima aula ▶</button></div>
 
@@ -207,13 +221,14 @@ async function entrar(email,senha,keep){
   email=email.trim().toLowerCase();
   let d=await rpc('curso_entrar',{p_email:email,p_senha:senha,p_lembrar:keep});
   if(d.erro) throw new Error(erroTxt(d));
-  store.del('wc_k');store.set('wc_s',d.sessao,keep);store.set('wc_u',d.email,keep);
+  store.del('wc_k');store.set('wc_s',d.sessao,keep);store.set('wc_u',d.email,keep);store.set('wc_n',d.nome||'',keep);
   await abrir(ub(d.chave));
 }
 async function abrir(raw){
   KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
   MODS=JSON.parse(DEC.decode(await dec(await fetch('conteudo.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}))));
   await extras(); await extras3();
+  $('#bApost2').classList.toggle('hid',!KEY3);
   try{PROG=JSON.parse(store.get('wc_prog_'+store.get('wc_u'))||'{}')}catch(e){PROG={}}
   $('#login').classList.add('hid'); $('#app').classList.remove('hid'); montar();
 }
@@ -294,6 +309,28 @@ $('#bSenha').onclick=()=>{$('#menu').classList.remove('on');$('#fSenha').reset()
 $('#fSenha').onsubmit=async e=>{e.preventDefault();const o=$('#eSenha');o.textContent='';if($('#sn1').value!==$('#sn2').value){o.textContent='As duas senhas novas não são iguais.';return}
   try{const d=await rpc('curso_trocar_senha',{p_sessao:store.get('wc_s')||'',p_atual:$('#sa').value,p_nova:$('#sn1').value});if(d.erro){o.textContent=d.erro==='senha'?'A senha atual está incorreta.':erroTxt(d);return}$('#dSenha').close();alert('Senha trocada.')}catch(x){o.textContent=x.message}};
 $('#bApost').onclick=async()=>{const b=$('#bApost');b.textContent='⏳ Preparando…';try{const pdf=await dec(await fetch('apostila.bin').then(r=>r.arrayBuffer()));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));a.download='Apostila Automacao Empresarial.pdf';a.click()}catch(e){alert('Não foi possível baixar agora.')}b.textContent='📘 Baixar a apostila (PDF)'};
+// apostila dos módulos novos (terceira chave)
+$('#bApost2').onclick=async()=>{const b=$('#bApost2'),t=b.textContent;b.textContent='⏳ Preparando…';try{const pdf=await dec(await fetch('apostila2.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY3);baixa(new Blob([pdf],{type:'application/pdf'}),'Apostila 2 Nova profissao.pdf')}catch(e){alert('Não foi possível baixar agora.')}b.textContent=t};
+const baixa=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+// certificado: liberado quando todas as aulas foram assistidas; o PDF é feito aqui no aparelho
+$('#bCert').onclick=()=>{$('#menu').classList.remove('on');const t=aulas(),f=t.filter(a=>PROG[a]).length,ok=f===t.length;$('#cForm').classList.toggle('hid',!ok);$('#bCertB').classList.toggle('hid',!ok);$('#eCert').textContent='';$('#cMsg').textContent=ok?'Parabéns! Você assistiu a todas as aulas.':`Faltam ${t.length-f} de ${t.length} aulas. O certificado é liberado quando você assistir a todas.`;if(ok&&!$('#cNome').value){const n=store.get('wc_n')||'';if(!n.includes('@'))$('#cNome').value=n}$('#dCert').showModal()};
+async function certificado(nome,dia){const W=2000,H=1414,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,W,H);
+  x.fillStyle='#0e1628';x.fillRect(0,0,W,210);x.fillStyle='#ff9933';x.fillRect(0,210,W,12);x.strokeStyle='#0e1628';x.lineWidth=6;x.strokeRect(46,268,W-92,H-314);x.strokeStyle='#ff9933';x.lineWidth=2;x.strokeRect(62,284,W-124,H-346);
+  const lg=new Image();lg.src='logo.png';await lg.decode().catch(()=>{});if(lg.naturalWidth){const h=110;x.drawImage(lg,90,50,h*lg.naturalWidth/lg.naturalHeight,h)}
+  const F='Inter,"Helvetica Neue",Arial,sans-serif',txt=(s,y,f,cor)=>{x.font=f+' '+F;x.fillStyle=cor;x.fillText(s,W/2,y)};x.textAlign='right';x.font='600 34px '+F;x.fillStyle='#dfe6f3';x.fillText('Curso Automação Empresarial',W-90,122);x.textAlign='center';
+  txt('Certificado de conclusão',430,'800 92px','#0e1628');txt('Certificamos que',530,'400 38px','#475066');let t=84;do{x.font=`800 ${t}px ${F}`;t-=2}while(x.measureText(nome).width>W-320&&t>40);x.fillStyle='#b45f00';x.fillText(nome,W/2,650);x.fillStyle='#d9d3c4';x.fillRect(W/2-520,682,1040,3);
+  txt('assistiu a todas as aulas do curso livre',758,'400 38px','#475066');txt('Automação Empresarial: inteligência artificial para empresas',822,'700 48px','#0e1628');txt(`${MODS.length} módulos · ${aulas().length} videoaulas · carga horária estimada de ${MODS.length} horas, com os exercícios`,888,'400 34px','#475066');
+  txt('Fundamentos de IA · Documentos e planilhas · Sites e sistemas · Automação e agentes · Marketing · Segurança e LGPD',946,'400 28px','#6a7287');txt('Concluído em '+dia,1032,'600 36px','#0e1628');
+  x.fillStyle='#0e1628';x.fillRect(W/2-260,1170,520,2);txt('WC Solutions',1215,'700 34px','#0e1628');txt('Responsável pelo curso · sistemas.wc01@gmail.com',1256,'400 26px','#6a7287');txt('Certificado de curso livre, de qualificação. Não equivale a diploma técnico ou superior.',1322,'400 24px','#8a90a0');
+  return new Uint8Array(await new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(r),'image/jpeg',.92)))}
+function pdfImagem(j,w,h){const p=[],o=[];let n=0;const s=t=>{const b=typeof t==='string'?Uint8Array.from(t,c=>c.charCodeAt(0)):t;p.push(b);n+=b.length},ob=(i,a)=>{o[i]=n;s(i+' 0 obj\n');a.forEach(s);s('\nendobj\n')};const ct='q 842 0 0 595 0 0 cm /I Do Q';s('%PDF-1.4\n');ob(1,['<</Type/Catalog/Pages 2 0 R>>']);ob(2,['<</Type/Pages/Kids[3 0 R]/Count 1>>']);ob(3,['<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>']);ob(4,[`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream']);ob(5,[`<</Length ${ct.length}>>\nstream\n${ct}\nendstream`]);const x=n;s('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(o[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(p,{type:'application/pdf'})}
+$('#fCert').onsubmit=async e=>{e.preventDefault();const nome=$('#cNome').value.trim().replace(/\s+/g,' ');if(nome.length<5||!nome.includes(' ')){$('#eCert').textContent='Escreva o nome e o sobrenome.';return}
+  if(!PROG.concluido){PROG.concluido=new Date().toLocaleDateString('pt-BR');salvarProg()}const b=$('#bCertB');b.disabled=true;try{baixa(pdfImagem(await certificado(nome,PROG.concluido),2000,1414),'Certificado Automacao Empresarial.pdf');$('#eCert').textContent='Certificado baixado.'}catch(x){$('#eCert').textContent='Não foi possível criar agora. Tente de novo.'}b.disabled=false};
+// suporte: monta a mensagem pronta
+const msgSup=()=>`Módulo: ${$('#sMod').value}\nE-mail do aluno: ${store.get('wc_u')||''}\nAparelho: ${navigator.userAgent.slice(0,120)}\n\n${$('#sTxt').value.trim()}`;
+$('#bSup').onclick=()=>{$('#menu').classList.remove('on');$('#eSup').textContent='';$('#sMod').replaceChildren(...['Acesso, senha ou certificado',...MODS.map(m=>m.id+'. '+m.titulo)].map(t=>new Option(t)));$('#dSup').showModal()};
+$('#fSup').onsubmit=e=>{e.preventDefault();location.href='mailto:sistemas.wc01@gmail.com?subject='+encodeURIComponent('Suporte do curso: '+$('#sMod').value)+'&body='+encodeURIComponent(msgSup());$('#eSup').textContent='Se o e-mail não abriu, toque em Copiar e envie para sistemas.wc01@gmail.com.'};
+$('#bSupC').onclick=()=>navigator.clipboard.writeText(msgSup()).then(()=>$('#eSup').textContent='Copiado. Envie para sistemas.wc01@gmail.com.').catch(()=>$('#eSup').textContent='Não consegui copiar. Selecione o texto e copie.');
 $('#bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({curso:'automacao-empresarial',aluno:store.get('wc_u'),data:new Date().toISOString(),progresso:PROG},null,2)],{type:'application/json'}));a.download='progresso-automacao-empresarial.json';a.click()};
 $('#fImp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j.progresso)throw 0;PROG=Object.assign({},PROG,j.progresso);salvarProg();montar();$('#menu').classList.remove('on')}catch(x){alert('Arquivo de backup inválido.')}};
 $('#fLogin').onsubmit=async e=>{e.preventDefault();const b=$('#bEntrar');$('#erro').textContent='';b.disabled=true;b.textContent='Entrando…';

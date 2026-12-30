@@ -55,12 +55,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <button class="btn" id="bSai">Sair</button></div>
   <div class="kpi"><div><b id="k1">0</b><span>alunos no total</span></div><div><b id="k2">0</b><span>com acesso ativo</span></div><div><b id="k3">0</b><span>vencem em 30 dias</span></div><div><b id="k4">0</b><span>vencidos ou bloqueados</span></div></div>
   <div class="grid2">
-    <form class="card" id="fNovo"><h3 style="margin:0 0 4px">Liberar acesso</h3><small>Para uma venda nova ou cortesia. O acesso vale 1 ano.</small>
+    <form class="card" id="fNovo"><h3 style="margin:0 0 4px">Liberar acesso</h3><small>Para uma venda nova ou cortesia. O acesso é vitalício.</small>
       <div class="row"><div><label>Nome</label><input id="nN" required></div><div><label>E-mail</label><input id="nE" type="email" required></div></div>
       <div class="row"><div><label>WhatsApp (com DDD)</label><input id="nT" inputmode="tel" placeholder="14 99999-9999"></div><div><label>Data da compra</label><input id="nD" type="date" required></div></div>
       <button class="btn bo" style="margin-top:14px">Liberar acesso</button></form>
     <div class="card"><h3 style="margin:0 0 4px">Importar vendas da Kiwify</h3>
-      <small>Na Kiwify, abra <b>Vendas</b>, filtre o produto do curso e clique em <b>Exportar</b>. Envie o arquivo aqui: as compras aprovadas ganham acesso de 1 ano e as reembolsadas são bloqueadas.</small>
+      <small>Na Kiwify, abra <b>Vendas</b>, filtre o produto do curso e clique em <b>Exportar</b>. Envie o arquivo aqui: as compras aprovadas ganham acesso vitalício e as reembolsadas são bloqueadas.</small>
       <label>Arquivo da Kiwify (CSV)</label><input type="file" id="fCsv" accept=".csv,text/csv">
       <div id="rCsv" style="margin-top:10px;font-size:14px"></div></div>
   </div>
@@ -86,7 +86,8 @@ const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=0x800
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 let AL=[];
 const hoje=()=>new Date().toISOString().slice(0,10);
-const maisUmAno=d=>{const x=new Date(d+'T12:00:00');x.setFullYear(x.getFullYear()+1);return x.toISOString().slice(0,10)};
+// acesso vitalício: vale enquanto o curso existir. No banco, fica com a data 31/12/2099
+const VITAL='2099-12-31',ate=d=>d>='2090'?'Vitalício':br(d);
 const br=d=>d?d.split('-').reverse().join('/'):'';
 async function uid(e){return hex(await crypto.subtle.digest('SHA-256',ENC.encode('wc-curso:'+e.trim().toLowerCase())))}
 async function aesDec(key,u){u=new Uint8Array(u);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))}
@@ -100,12 +101,12 @@ function render(){
   const q=$('#busca').value.toLowerCase(),f=$('#filtro').value;
   const st=AL.map(status);$('#k1').textContent=AL.length;$('#k2').textContent=st.filter(s=>s==='ativo'||s==='vence').length;$('#k3').textContent=st.filter(s=>s==='vence').length;$('#k4').textContent=st.filter(s=>s==='vencido'||s==='bloqueado').length;
   const lab={ativo:'Ativo',vence:'Vence logo',vencido:'Vencido',bloqueado:'Bloqueado'};
-  $('#tb').innerHTML=AL.map((a,i)=>({a,i,s:status(a)})).filter(o=>(!q||(o.a.nome+o.a.email).toLowerCase().includes(q))&&(!f||o.s===f)).sort((x,y)=>y.a.compra.localeCompare(x.a.compra)).map(({a,i,s})=>`<tr><td>${esc(a.nome)}</td><td>${esc(a.email)}</td><td>${esc(a.telefone||'')}</td><td>${br(a.compra)}</td><td>${br(a.expira)}</td><td>${a.ultimo_acesso?new Date(a.ultimo_acesso).toLocaleDateString('pt-BR'):'<small>'+(a.tem_senha?'ainda não entrou':'senha antiga')+'</small>'}</td><td><span class="st s-${s}">${lab[s]}</span></td><td><div class="acs">
-   ${s==='bloqueado'||s==='vencido'?`<button class="bk" data-ac="lib" data-i="${i}">Liberar +1 ano</button>`:`<button data-ac="senha" data-i="${i}">Nova senha</button><button data-ac="ren" data-i="${i}">Renovar +1 ano</button><button class="br" data-ac="blq" data-i="${i}">Bloquear</button>`}<button data-ac="exc" data-i="${i}">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="8"><small>Nenhum aluno ainda.</small></td></tr>';
+  $('#tb').innerHTML=AL.map((a,i)=>({a,i,s:status(a)})).filter(o=>(!q||(o.a.nome+o.a.email).toLowerCase().includes(q))&&(!f||o.s===f)).sort((x,y)=>y.a.compra.localeCompare(x.a.compra)).map(({a,i,s})=>`<tr><td>${esc(a.nome)}</td><td>${esc(a.email)}</td><td>${esc(a.telefone||'')}</td><td>${br(a.compra)}</td><td>${ate(a.expira)}</td><td>${a.ultimo_acesso?new Date(a.ultimo_acesso).toLocaleDateString('pt-BR'):'<small>'+(a.tem_senha?'ainda não entrou':'senha antiga')+'</small>'}</td><td><span class="st s-${s}">${lab[s]}</span></td><td><div class="acs">
+   ${s==='bloqueado'||s==='vencido'?`<button class="bk" data-ac="lib" data-i="${i}">Liberar acesso</button>`:`<button data-ac="senha" data-i="${i}">Nova senha</button>${a.expira>='2090'?'':`<button data-ac="ren" data-i="${i}">Tornar vitalício</button>`}<button class="br" data-ac="blq" data-i="${i}">Bloquear</button>`}<button data-ac="exc" data-i="${i}">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="8"><small>Nenhum aluno ainda.</small></td></tr>';
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function enviar(a,senha){
-  const t=`Olá, ${a.nome.split(' ')[0]}! Seu acesso ao curso Automação Empresarial está liberado.\n\nEntre em: ${LINK}\nE-mail: ${a.email}\nSenha: ${senha}\n\nAcesso válido até ${br(a.expira)}. Bons estudos!`;
+  const t=`Olá, ${a.nome.split(' ')[0]}! Seu acesso ao curso Automação Empresarial está liberado.\n\nEntre em: ${LINK}\nE-mail: ${a.email}\nSenha: ${senha}\n\n${a.expira>='2090'?'Seu acesso é vitalício':'Acesso válido até '+br(a.expira)}. Bons estudos!`;
   $('#envTxt').textContent=t; const tel=(a.telefone||'').replace(/\D/g,'');
   $('#envWa').href='https://wa.me/'+(tel?(tel.length<=11?'55'+tel:tel):'')+'?text='+encodeURIComponent(t);
   $('#envMail').href='mailto:'+encodeURIComponent(a.email)+'?subject='+encodeURIComponent('Seu acesso ao curso Automação Empresarial')+'&body='+encodeURIComponent(t);
@@ -115,14 +116,14 @@ function enviar(a,senha){
 async function liberar(a,mostrar=true){const senha=senhaNova();a.status='ativo';if(!await gravar({...a,senha}))return null;a.tem_senha=true;a.ultimo_acesso=null;if(mostrar)enviar(a,senha);return senha}
 $('#tb').onclick=async e=>{const b=e.target.closest('[data-ac]');if(!b)return;const a=AL[+b.dataset.i],ac=b.dataset.ac;b.disabled=true;
   if(ac==='blq'&&confirm(`Bloquear o acesso de ${a.nome}?`)){a.status='bloqueado';await gravar(a)}
-  if(ac==='ren'){a.expira=maisUmAno(a.expira>hoje()?a.expira:hoje());await gravar(a)}
-  if(ac==='lib'){a.expira=maisUmAno(hoje());await liberar(a)}
+  if(ac==='ren'){a.expira=VITAL;await gravar(a)}
+  if(ac==='lib'){if(a.expira<hoje())a.expira=VITAL;await liberar(a)}
   if(ac==='senha'&&confirm(`Criar uma senha nova para ${a.nome}? A senha atual para de funcionar.`))await liberar(a);
   if(ac==='exc'&&confirm(`Excluir ${a.nome} de vez? O acesso acaba e os dados são apagados.`)){try{await rpc('curso_admin_excluir',{p_email:a.email});AL=AL.filter(x=>x!==a)}catch(x){alert('Não foi excluído: '+x.message)}}
   render()};
 $('#fNovo').onsubmit=async e=>{e.preventDefault();const email=$('#nE').value.trim().toLowerCase();
-  if(AL.some(a=>a.email===email)){alert('Esse e-mail já está cadastrado. Use “Nova senha” ou “Renovar” na lista.');return}
-  const a={nome:$('#nN').value.trim(),email,telefone:$('#nT').value.trim(),compra:$('#nD').value,expira:maisUmAno($('#nD').value),origem:'manual',status:'ativo'};
+  if(AL.some(a=>a.email===email)){alert('Esse e-mail já está cadastrado. Use “Nova senha” na lista.');return}
+  const a={nome:$('#nN').value.trim(),email,telefone:$('#nT').value.trim(),compra:$('#nD').value,expira:VITAL,origem:'manual',status:'ativo'};
   if(await liberar(a)){AL.push(a);e.target.reset();$('#nD').value=hoje();render()}};
 // CSV da Kiwify
 function csvParse(t){const sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';const rows=[];let r=[],c='',q=false;
@@ -140,7 +141,7 @@ $('#fCsv').onchange=async e=>{const rows=csvParse(await e.target.files[0].text()
     if(/reembols|estorn|chargeback|refund|cancel/.test(s)){if(a0&&a0.status!=='bloqueado'){a0.status='bloqueado';if(await gravar(a0))bloq++}continue}
     if(!/pag|aprov|paid|approv|complet/.test(s)){ign++;continue}
     if(a0){ign++;continue}
-    const d=data(iD>=0?r[iD]:'');const a={nome:(iN>=0?r[iN]:email).trim(),email,telefone:iT>=0?(r[iT]||'').trim():'',compra:d,expira:maisUmAno(d),origem:'kiwify',status:'ativo'};
+    const d=data(iD>=0?r[iD]:'');const a={nome:(iN>=0?r[iN]:email).trim(),email,telefone:iT>=0?(r[iT]||'').trim():'',compra:d,expira:VITAL,origem:'kiwify',status:'ativo'};
     a._senha=await liberar(a,false);if(!a._senha)break;AL.push(a);novos.push(a)}
   render();
   $('#rCsv').innerHTML=`<b>${novos.length}</b> acesso(s) novo(s), <b>${bloq}</b> bloqueado(s) por reembolso, ${ign} linha(s) já cadastradas ou sem pagamento.`+(novos.length?'<br><small>Envie o acesso de cada novo aluno:</small><div class="acs" style="margin-top:8px">'+novos.map((a,i)=>`<button class="btn" data-n="${i}">${esc(a.nome)}</button>`).join('')+'</div>':'');
@@ -148,7 +149,7 @@ $('#fCsv').onchange=async e=>{const rows=csvParse(await e.target.files[0].text()
   e.target.value=''};
 // exportar / backup
 const baixar=(nome,txt,tipo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;a.click()};
-$('#bExp').onclick=()=>{const lab={ativo:'Ativo',vence:'Vence logo',vencido:'Vencido',bloqueado:'Bloqueado'};const L=[['Nome','E-mail','WhatsApp','Compra','Acesso até','Situação','Origem'],...AL.map(a=>[a.nome,a.email,a.telefone,br(a.compra),br(a.expira),lab[status(a)],a.origem])];baixar('alunos-automacao-empresarial.csv','\ufeff'+L.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv')};
+$('#bExp').onclick=()=>{const lab={ativo:'Ativo',vence:'Vence logo',vencido:'Vencido',bloqueado:'Bloqueado'};const L=[['Nome','E-mail','WhatsApp','Compra','Acesso até','Situação','Origem'],...AL.map(a=>[a.nome,a.email,a.telefone,br(a.compra),ate(a.expira),lab[status(a)],a.origem])];baixar('alunos-automacao-empresarial.csv','\ufeff'+L.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv')};
 $('#bBk').onclick=()=>baixar('backup-alunos-automacao-empresarial.json',JSON.stringify({sistema:'wc-curso-admin',data:new Date().toISOString(),alunos:AL.map(limpo)},null,2),'application/json');
 $('#fBk').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.alunos))throw 0;const n=j.alunos.filter(a=>a.email&&a.expira&&!AL.some(x=>x.email===a.email));if(!n.length||await gravar(...n)){await carregar();alert(n.length+' aluno(s) importado(s).'+(n.length?' Clique em “Nova senha” para cada um deles.':''))}}catch(x){alert('Arquivo de backup inválido.')}e.target.value=''};
 $('#busca').oninput=render;$('#filtro').onchange=render;

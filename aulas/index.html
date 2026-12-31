@@ -38,6 +38,7 @@ header.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-ite
 header.top.solid{background:#141414}
 header.top img{height:26px}
 header.top nav{display:flex;gap:18px;font-size:15px;color:#d6dbe4}
+header.top nav button{white-space:nowrap}@media(max-width:1420px){header.top nav{gap:13px;font-size:13px}}@media(max-width:1230px) and (min-width:701px){header.top nav button[data-go=t0],header.top nav button[data-go=t1],header.top nav button[data-go=t2],header.top nav button[data-go=t3]{display:none}}
 header.top nav button{background:none;border:0;color:inherit;padding:0}
 header.top .sp{flex:1}
 .prog{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
@@ -61,7 +62,7 @@ header.top .sp{flex:1}
 .row{margin:0 0 34px}
 .row h2{font-size:20px;margin:0 4vw 12px;display:flex;align-items:baseline;gap:10px}
 .row h2 span{font-size:13px;color:var(--mut);font-weight:500}
-.track{display:flex;gap:10px;overflow-x:auto;padding:12px 4vw 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track{display:flex;gap:10px;overflow-x:auto;padding:12px 4vw 18px;scroll-snap-type:x mandatory;scroll-padding:0 4vw;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .cd{flex:0 0 clamp(230px,23vw,330px);scroll-snap-align:start;border-radius:8px;overflow:hidden;background:var(--card);border:0;padding:0;color:#fff;text-align:left;transition:transform .25s,box-shadow .25s;position:relative}
 .cd:hover,.cd:focus-visible{transform:scale(1.12);z-index:5;outline:none;overflow:visible}
@@ -131,7 +132,7 @@ header.top .sp{flex:1}
 
 <section id="login"><div class="mosaico" aria-hidden="true"><img src="capas/m01.jpg" alt=""><img src="capas/m02.jpg" alt=""><img src="capas/m03.jpg" alt=""><img src="capas/m04.jpg" alt=""><img src="capas/m05.jpg" alt=""><img src="capas/m06.jpg" alt=""><img src="capas/m07.jpg" alt=""><img src="capas/m08.jpg" alt=""><img src="capas/m09.jpg" alt=""><img src="capas/m10.jpg" alt=""><img src="capas/m11.jpg" alt=""><img src="capas/m12.jpg" alt=""><img src="capas/m13.jpg" alt=""><img src="capas/m14.jpg" alt=""><img src="capas/m15.jpg" alt=""><img src="capas/m16.jpg" alt=""><img src="capas/m17.jpg" alt=""><img src="capas/m18.jpg" alt=""><img src="capas/m19.jpg" alt=""><img src="capas/m20.jpg" alt=""><img src="capas/m01.jpg" alt=""><img src="capas/m02.jpg" alt=""><img src="capas/m03.jpg" alt=""><img src="capas/m04.jpg" alt=""><img src="capas/m05.jpg" alt=""><img src="capas/m06.jpg" alt=""><img src="capas/m07.jpg" alt=""><img src="capas/m08.jpg" alt=""><img src="capas/m09.jpg" alt=""><img src="capas/m10.jpg" alt=""><img src="capas/m11.jpg" alt=""><img src="capas/m12.jpg" alt=""><img src="capas/m13.jpg" alt=""><img src="capas/m14.jpg" alt=""><img src="capas/m15.jpg" alt=""><img src="capas/m16.jpg" alt=""></div>
   <form class="lg" id="fLogin" autocomplete="on">
-    <img src="logo.png" alt="WC">
+    <img src="logo.png" alt="Automação Empresarial">
     <h1>Entrar</h1>
     <p>Área do aluno · Automação Empresarial</p>
     <label for="em">E-mail</label>
@@ -147,14 +148,14 @@ header.top .sp{flex:1}
 
 <div id="app" class="hid">
   <header class="top" id="topo">
-    <img src="logo.png" alt="WC">
-    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button><button data-go="t4" class="hid">Faça você mesmo</button><button data-go="t5" class="hid">Nova profissão</button></nav>
+    <img src="logo.png" alt="Automação Empresarial">
+    <nav><button data-go="inicio">Início</button><button data-go="t0">Fundamentos</button><button data-go="t1">Entregas</button><button data-go="t2">Automação</button><button data-go="t3">Áreas da empresa</button><button data-go="t4" class="hid">Faça você mesmo</button><button data-go="t5" class="hid">Crie projetos</button><button data-go="t6" class="hid">Ganhe dinheiro com IA</button></nav>
     <div class="sp"></div>
     <div class="prog" title="Seu progresso"><i><b id="pBar" style="width:0"></b></i><span id="pTxt">0 de 40</span></div>
     <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="bMenu">☰</button>
       <div class="dd">
         <button id="bApost">📘 Baixar a apostila (PDF)</button>
-        <button id="bApost2">📗 Baixar a apostila 2: Nova profissão (PDF)</button>
+        <button id="bApost2">📗 Baixar a apostila 2: projetos e renda (PDF)</button>
         <button id="bCert">🎓 Meu certificado</button>
         <button id="bSup">🎧 Suporte</button>
         <button id="bExp">💾 Fazer backup do meu progresso</button>
@@ -168,7 +169,7 @@ header.top .sp{flex:1}
     <div class="im"></div>
     <div class="c">
       <div class="tagx"><img src="logo.png" alt="">Curso</div>
-      <h1>Automação<br>Empresarial</h1><div class="info"><span class="m">98% relevante</span><span>2027</span><span class="cl">Livre</span><span id="nMod">20 módulos · 40 aulas</span></div>
+      <h1>Automação<br>Empresarial</h1><div class="info"><span class="m">Acesso vitalício</span><span>2027</span><span class="cl">Livre</span><span id="nMod">20 módulos · 40 aulas</span></div>
       <p id="heroTxt">A IA como uma equipe trabalhando para você. Comece pelo Módulo 1 e siga o caminho.</p>
       <div class="bts"><button class="btn bw" id="bCont">▶ Começar</button><button class="btn bg" id="bInfo">ⓘ Ver módulo</button></div>
     </div>
@@ -204,11 +205,11 @@ const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const store={get(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch(e){return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
 let KEY=null,KEY2=null,KEY3=null,MODS=[],PROG={};
-const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa','Faça você mesmo','Nova profissão'];
+const TRILHAS=['Fundamentos','Entregas','Automação','Áreas da empresa','Faça você mesmo','Crie projetos','Ganhe dinheiro com IA'];
 async function dec(buf,k=KEY){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
 // Módulos extras (21 em diante): chave própria, guardada em extras.json e protegida pela chave do curso
 async function extras(){try{const j=await fetch('extras.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});KEY2=await crypto.subtle.importKey('raw',await dec(ub(j.k)),'AES-GCM',false,['decrypt']);const l=JSON.parse(DEC.decode(await dec(await fetch('extras.bin?v='+j.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY2)));MODS=MODS.filter(m=>!l.some(x=>x.id===m.id)).concat(l)}catch(e){}}
-// Módulos 24 em diante (trilha Nova profissão) e reforços dos módulos antigos: terceira chave, também protegida pela chave do curso
+// Módulos 24 em diante (trilhas Crie projetos e Ganhe dinheiro com IA) e reforços dos módulos antigos: terceira chave, também protegida pela chave do curso
 async function extras3(){try{const j=await fetch('extras3.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});KEY3=await crypto.subtle.importKey('raw',await dec(ub(j.k)),'AES-GCM',false,['decrypt']);const d=JSON.parse(DEC.decode(await dec(await fetch('extras3.bin?v='+j.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY3)));MODS=MODS.filter(m=>!d.mods.some(x=>x.id===m.id)).concat(d.mods);MODS.forEach(m=>{const x=d.melhorias[m.id];if(x)m.texto=m.texto.concat(x)})}catch(e){}}
 async function uid(email){return hex(await crypto.subtle.digest('SHA-256',ENC.encode('wc-curso:'+email.trim().toLowerCase())))}
 // Login no banco (Supabase). A chave das aulas só vem para quem tem acesso ativo e não fica guardada no aparelho.
@@ -310,18 +311,18 @@ $('#fSenha').onsubmit=async e=>{e.preventDefault();const o=$('#eSenha');o.textCo
   try{const d=await rpc('curso_trocar_senha',{p_sessao:store.get('wc_s')||'',p_atual:$('#sa').value,p_nova:$('#sn1').value});if(d.erro){o.textContent=d.erro==='senha'?'A senha atual está incorreta.':erroTxt(d);return}$('#dSenha').close();alert('Senha trocada.')}catch(x){o.textContent=x.message}};
 $('#bApost').onclick=async()=>{const b=$('#bApost');b.textContent='⏳ Preparando…';try{const pdf=await dec(await fetch('apostila.bin').then(r=>r.arrayBuffer()));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));a.download='Apostila Automacao Empresarial.pdf';a.click()}catch(e){alert('Não foi possível baixar agora.')}b.textContent='📘 Baixar a apostila (PDF)'};
 // apostila dos módulos novos (terceira chave)
-$('#bApost2').onclick=async()=>{const b=$('#bApost2'),t=b.textContent;b.textContent='⏳ Preparando…';try{const pdf=await dec(await fetch('apostila2.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY3);baixa(new Blob([pdf],{type:'application/pdf'}),'Apostila 2 Nova profissao.pdf')}catch(e){alert('Não foi possível baixar agora.')}b.textContent=t};
+$('#bApost2').onclick=async()=>{const b=$('#bApost2'),t=b.textContent;b.textContent='⏳ Preparando…';try{const pdf=await dec(await fetch('apostila2.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),KEY3);baixa(new Blob([pdf],{type:'application/pdf'}),'Apostila 2 projetos e renda.pdf')}catch(e){alert('Não foi possível baixar agora.')}b.textContent=t};
 const baixa=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 // certificado: liberado quando todas as aulas foram assistidas; o PDF é feito aqui no aparelho
 $('#bCert').onclick=()=>{$('#menu').classList.remove('on');const t=aulas(),f=t.filter(a=>PROG[a]).length,ok=f===t.length;$('#cForm').classList.toggle('hid',!ok);$('#bCertB').classList.toggle('hid',!ok);$('#eCert').textContent='';$('#cMsg').textContent=ok?'Parabéns! Você assistiu a todas as aulas.':`Faltam ${t.length-f} de ${t.length} aulas. O certificado é liberado quando você assistir a todas.`;if(ok&&!$('#cNome').value){const n=store.get('wc_n')||'';if(!n.includes('@'))$('#cNome').value=n}$('#dCert').showModal()};
 async function certificado(nome,dia){const W=2000,H=1414,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,W,H);
   x.fillStyle='#0e1628';x.fillRect(0,0,W,210);x.fillStyle='#ff9933';x.fillRect(0,210,W,12);x.strokeStyle='#0e1628';x.lineWidth=6;x.strokeRect(46,268,W-92,H-314);x.strokeStyle='#ff9933';x.lineWidth=2;x.strokeRect(62,284,W-124,H-346);
   const lg=new Image();lg.src='logo.png';await lg.decode().catch(()=>{});if(lg.naturalWidth){const h=110;x.drawImage(lg,90,50,h*lg.naturalWidth/lg.naturalHeight,h)}
-  const F='Inter,"Helvetica Neue",Arial,sans-serif',txt=(s,y,f,cor)=>{x.font=f+' '+F;x.fillStyle=cor;x.fillText(s,W/2,y)};x.textAlign='right';x.font='600 34px '+F;x.fillStyle='#dfe6f3';x.fillText('Curso Automação Empresarial',W-90,122);x.textAlign='center';
+  const F='Inter,"Helvetica Neue",Arial,sans-serif',txt=(s,y,f,cor)=>{x.font=f+' '+F;x.fillStyle=cor;x.fillText(s,W/2,y)};x.textAlign='right';x.font='600 34px '+F;x.fillStyle='#dfe6f3';x.fillText('Curso livre de inteligência artificial',W-90,122);x.textAlign='center';
   txt('Certificado de conclusão',430,'800 92px','#0e1628');txt('Certificamos que',530,'400 38px','#475066');let t=84;do{x.font=`800 ${t}px ${F}`;t-=2}while(x.measureText(nome).width>W-320&&t>40);x.fillStyle='#b45f00';x.fillText(nome,W/2,650);x.fillStyle='#d9d3c4';x.fillRect(W/2-520,682,1040,3);
   txt('assistiu a todas as aulas do curso livre',758,'400 38px','#475066');txt('Automação Empresarial: inteligência artificial para empresas',822,'700 48px','#0e1628');txt(`${MODS.length} módulos · ${aulas().length} videoaulas · carga horária estimada de ${MODS.length} horas, com os exercícios`,888,'400 34px','#475066');
   txt('Fundamentos de IA · Documentos e planilhas · Sites e sistemas · Automação e agentes · Marketing · Segurança e LGPD',946,'400 28px','#6a7287');txt('Concluído em '+dia,1032,'600 36px','#0e1628');
-  x.fillStyle='#0e1628';x.fillRect(W/2-260,1170,520,2);txt('WC Solutions',1215,'700 34px','#0e1628');txt('Responsável pelo curso · sistemas.wc01@gmail.com',1256,'400 26px','#6a7287');txt('Certificado de curso livre, de qualificação. Não equivale a diploma técnico ou superior.',1322,'400 24px','#8a90a0');
+  x.fillStyle='#0e1628';x.fillRect(W/2-260,1170,520,2);txt('Wellington Assunção',1215,'700 34px','#0e1628');txt('Autor e responsável pelo curso · sistemas.wc01@gmail.com',1256,'400 26px','#6a7287');txt('Certificado de curso livre, de qualificação. Não equivale a diploma técnico ou superior.',1322,'400 24px','#8a90a0');
   return new Uint8Array(await new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(r),'image/jpeg',.92)))}
 function pdfImagem(j,w,h){const p=[],o=[];let n=0;const s=t=>{const b=typeof t==='string'?Uint8Array.from(t,c=>c.charCodeAt(0)):t;p.push(b);n+=b.length},ob=(i,a)=>{o[i]=n;s(i+' 0 obj\n');a.forEach(s);s('\nendobj\n')};const ct='q 842 0 0 595 0 0 cm /I Do Q';s('%PDF-1.4\n');ob(1,['<</Type/Catalog/Pages 2 0 R>>']);ob(2,['<</Type/Pages/Kids[3 0 R]/Count 1>>']);ob(3,['<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>']);ob(4,[`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream']);ob(5,[`<</Length ${ct.length}>>\nstream\n${ct}\nendstream`]);const x=n;s('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(o[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(p,{type:'application/pdf'})}
 $('#fCert').onsubmit=async e=>{e.preventDefault();const nome=$('#cNome').value.trim().replace(/\s+/g,' ');if(nome.length<5||!nome.includes(' ')){$('#eCert').textContent='Escreva o nome e o sobrenome.';return}
